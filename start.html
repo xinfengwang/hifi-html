@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HiFi HTML · 高保真交互原型</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f7f7f3;color:#17171a;font:16px/1.65 Arial,"Microsoft YaHei",sans-serif;max-width:1440px;padding:0 5%}
+nav,footer,.row,a,.logo,button{display:flex;align-items:center}
+nav,footer{justify-content:space-between;padding:25px 0;border-bottom:1px solid #d9d9d3}
+.logo{font:bold 23px Arial;letter-spacing:-1px;gap:10px}
+.logo span{background:#4938ec;color:white;padding:6px 9px;letter-spacing:-2px;border-radius:10px}
+a,button{font:600 14px/1.5 Arial,"Microsoft YaHei",sans-serif;color:inherit;cursor:pointer;text-decoration:none}
+nav a{gap:6px}
+a:hover{color:#4938ec}
+main{display:grid;grid-template-columns:42% 58%;align-items:center;margin:6vw auto}
+.kicker{color:#4938ec;font:bold 13px Arial;letter-spacing:2px}
+h1{font-size:clamp(34px,4.2vw,62px);line-height:1.22;letter-spacing:-.055em;margin:20px 0}
+h1 span{color:#4938ec}
+p{color:#53535f;max-width:390px;margin:0 25px 25px 0}
+.row{gap:10px;flex-wrap:wrap}
+.row a,button{padding:13px 18px;border:1px solid #cdcdd4;border-radius:10px;background:white;gap:12px}
+.row a:first-child,button{background:#1b1b20;color:white;border-color:transparent}
+.row a:first-child:hover,button:hover{background:#4938ec}
+figure{margin:0;position:relative;padding:7% 9% 9% 1%;background:radial-gradient(ellipse at 57% 64%,#dcd5ff,transparent 70%)}
+img{display:block;width:100%;border-radius:13px;box-shadow:0 12px 34px #25244117;border:1px solid #14132b12}
+.phone{position:absolute;right:0;width:22%;bottom:0}
+.phone img{border:5px solid #191920;border-radius:20px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:6%;border-top:1px solid #d9d9d3;padding:30px 0 36px}
+h2{font-size:22px;letter-spacing:-.04em;margin:0 0 16px}
+article p{margin:6px 0;max-width:100%;font-size:15px}
+code{background:#eaeae6;padding:3px 6px;border-radius:5px;overflow-wrap:anywhere}
+button{padding:9px 13px;margin-top:16px}
+footer{border-top:1px solid #d9d9d3;border-bottom:none;font-size:13px;color:#65656f;gap:15px}
+@media(max-width:900px){main,section{grid-template-columns:1fr;gap:28px}main{margin:44px 0}h1{font-size:clamp(36px,8vw,56px)}.row a{padding:12px 14px}p{margin-right:0}.logo{font-size:19px}.phone img{border-width:3px;border-radius:11px}footer{flex-wrap:wrap}nav{padding:16px 0}}
+</style>
+</head>
+<body>
+<nav><div class="logo"><span>&lt;/&gt;</span> HiFi HTML</div><a download href="dist/hifi-html.zip">下载标准版 ↓</a></nav>
+<main><div><div class="kicker">AGENT SKILL &nbsp; / &nbsp; 2.0</div>
+<h1>说出你的想法，<br>做成<span>能点的网页。</span></h1>
+<p>把需求或截图交给编程助手，生成高保真交互原型。只需分享一个 HTML 文件，打开就能试用。</p>
+<div class="row"><a href="examples/console.html">空间服务监控 ↗</a><a href="index.html">GIS 工作台 ↗</a><a href="examples/studio.html">项目空间 ↗</a><a href="examples/coffee.html">咖啡点单 ↗</a></div></div>
+<figure><a href="examples/studio.html"><img src="examples/studio.png" alt="打开 Forma 项目管理示例"></a><a class="phone" href="examples/coffee.html"><img src="examples/coffee.png" alt="打开松间咖啡手机示例"></a></figure></main>
+<section><article><h2>01　把技能放进助手</h2><p>标准版内置 TinyVue、ECharts、Leaflet、Lucide。只用原生网页可选<a style="display:inline;color:#4938ec" download href="dist/hifi-html-lite.zip">轻量版 ↓</a>。两个版本任选其一。</p><p>解压下载包，把 <code>hifi-html</code> 整个文件夹复制到对应目录，再新建会话。</p><p>Codex　<code>~/.agents/skills/</code></p><p>Claude Code　<code>~/.claude/skills/</code></p><p>Windows 可用 <code>%USERPROFILE%</code> 替换 <code>~</code>。</p></article>
+<article><h2>02　复制这条需求试试</h2><p id="prompt">$hifi-html 用 TinyVue 和 ECharts 做仓储管理台，筛选仓库后库存走势、缺货预警和列表同步变化，支持入库校验与导出。交付离线 HTML。</p>
+<div class="row"><button id="copy">复制需求</button><span id="status" role="status"></span></div></article></section>
+<footer><span>HiFi HTML　·　独立社区作品</span><span>示例使用模拟数据，离线体验不会发起真实交易。</span></footer>
+<script>
+document.querySelector('#copy').onclick=async()=>{
+ const p=document.querySelector('#prompt'), status=document.querySelector('#status')
+ try{await navigator.clipboard.writeText(p.textContent);status.textContent='已复制'}
+ catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);status.textContent='已选中，请手动复制'}
+}
+</script></body></html>

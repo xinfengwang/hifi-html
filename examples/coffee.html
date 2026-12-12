@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>松间咖啡 · 到店自取</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123f35;--paper:#fffcf4;--accent:#cd441e;--line:#deded3}
+body{margin:0;color:var(--ink);background:#eeede4;font:15px/1.5 Arial,"Microsoft YaHei",sans-serif}
+main{max-width:950px;margin:auto;padding:0 5vw;background:var(--paper);min-height:100vh}
+header,.count,footer,.brand{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:62px;font-size:13px}.brand{font-weight:900;font-size:17px;letter-spacing:-.6px}.brand span{color:var(--accent);margin:0 5px}
+.art{background:#cfe0d3;border-radius:24px;overflow:hidden}
+svg{display:block;width:100%;max-height:255px}
+h1{margin:18px 0 4px;font-size:25px}small{font:italic 18px Georgia;margin-left:5px}
+p{margin:0 0 18px;font-size:13px;color:#50655e}
+fieldset{padding:0;border:none;margin:0 0 15px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+legend{padding:0;margin-bottom:8px;font-weight:bold}
+label{position:relative;cursor:pointer}
+input{position:absolute;opacity:0}
+label span,button{border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;min-height:44px;font:inherit;background:transparent;color:inherit}
+button{cursor:pointer}
+input:checked+span{background:#e2ede3;border-color:var(--ink);font-weight:bold}
+input:focus-visible+span,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.count{padding:2px 0 12px}.count strong{margin-right:auto}.count button,output{width:44px;text-align:center;font-weight:bold}.count button{font-size:21px}button:disabled{opacity:.38;cursor:default}
+footer{border-top:1px solid var(--line);padding:13px 0 8px;background:var(--paper);position:sticky;bottom:0;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#sum{font-size:24px;margin-left:3px;vertical-align:middle}
+.cta{border:none;background:var(--ink);color:white;font-weight:bold;padding:0 22px;min-width:50%;min-height:50px;border-radius:30px}
+.cta:hover{background:#1e5946}
+aside{text-align:center;color:#65756e;font-size:12px;padding:2px 0 16px}
+dialog{width:min(88vw,355px);text-align:center;border:none;background:var(--paper);color:inherit;border-radius:22px;padding:30px 15px 10px}
+dialog::backdrop{background:#102d26a3}dialog h2{margin:0;font-size:18px}#number{font-size:62px;color:var(--accent)}dialog button{width:85%;margin:21px auto 10px}
+@media(min-width:560px){main{max-width:520px;padding:0 34px}}
+@media(min-width:850px){body{display:grid;place-items:center;min-height:100vh;padding:24px}main{width:100%;max-width:950px;min-height:0;border-radius:28px;padding:10px 34px 34px}.frame{display:grid;grid-template-columns:1.15fr 1fr;gap:40px}.art{display:grid;align-items:center;background:linear-gradient(#cfe0d3 50%,#113e37 50%)}svg{max-height:none}header{margin-bottom:12px}aside{padding-bottom:0}h1{margin-top:0}}
+
+
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">PINE<span>•</span>松间咖啡</span><span>西岸店　/　自取</span></header>
+<section class="frame">
+<div class="art">
+<svg viewBox="0 0 360 246" role="img" aria-label="山间晨曦下的一杯拿铁">
+<circle cx="255" cy="75" r="51" fill="#fdf1c0"/>
+<path fill="#a3bca6" d="M0 77q53-11 134 26t226-32V246H0"/>
+<path fill="#517d69" d="M0 136C83 171 258 60 360 118V246H0"/>
+<path fill="#1b5145" d="M0 112Q150 120 360 191V246H0"/>
+<path fill="#113e37" d="M0 204L360 158V246H0"/>
+<ellipse cx="157" cy="203" rx="131" ry="19" fill="#06342c"/>
+<ellipse cx="181" cy="191" rx="119" ry="31" fill="#eda680"/>
+<ellipse cx="181" cy="187" rx="119" ry="31" fill="#fff1cf"/>
+<ellipse cx="170" cy="191" rx="85" ry="17" fill="#d29268"/>
+<g stroke="#ee542d" stroke-width="15" fill="none"><path d="M256 114C318 72 320 147 229 161"/></g>
+<path fill="#fd693d" d="M91 99Q94 170 149 183V190Q181 200 211 190V183Q265 165 269 99Z"/>
+<path fill="#d94122" d="M91 99Q94 170 149 183V190Q181 200 211 190V183Q139 193 124 110Z"/>
+<ellipse cx="180" cy="99" rx="89" ry="32" fill="#fff6df"/>
+<ellipse cx="180" cy="101" rx="81" ry="25" fill="#723820"/>
+<ellipse cx="180" cy="104" rx="79" ry="22" fill="#c27b44"/>
+<path id="foam" fill="#fff2da" d="M180 123C76 96 154 78 180 96C206 78 284 96 180 123Z"/>
+<g id="ice" fill="#f6e1ba" opacity=".8" visibility="hidden"><rect x="134" y="90" width="34" height="20" rx="6" transform="rotate(12 150 100)"/><rect x="186" y="94" width="35" height="22" rx="6" transform="rotate(-18 200 106)"/></g>
+<g id="steam" stroke="#fff8df" stroke-linecap="round" stroke-width="5" fill="none"><path d="M165 59C181 43 145 41 164 23M190 59C204 45 176 42 192 30"/></g>
+<g fill="none" stroke="#234f40" stroke-width="2"><path d="M45 38q8-3 12 4q4-9 11-8M74 49q6-2 9 3q3-7 8-6"/></g>
+</svg>
+</div>
+<form>
+<h1>松间拿铁 <small>House Latte</small></h1>
+<p>中深烘焙 · 榛果香气，牛奶巧克力尾韵</p>
+<fieldset><legend>温度</legend>
+<label><input type="radio" name="temp" value="热" checked><span>热</span></label>
+<label><input type="radio" name="temp" value="冰"><span>冰</span></label>
+</fieldset>
+<fieldset><legend>杯型</legend>
+<label><input type="radio" name="size" value="中杯" checked><span>中杯 300 ml</span></label>
+<label><input type="radio" name="size" value="大杯"><span>大杯 +¥4</span></label>
+</fieldset>
+<div class="count"><strong>数量</strong><button id="dec" aria-label="减少一杯" type="button">−</button><output id="qty">1</output><button id="inc" aria-label="增加一杯" type="button">+</button></div>
+<footer><div>合计 <b id="sum" aria-live="polite"></b></div><button class="cta">提交订单</button></footer>
+<aside>离线演示 · 不会扣款或向门店下单</aside>
+</form>
+</section>
+</main>
+<dialog aria-labelledby="receipt"><form method="dialog">
+<h2 id="receipt">自取号</h2><b id="number"></b>
+<p>松间咖啡 · 西岸店</p><p id="detail"></p>
+<button class="cta">再来一单</button><aside>模拟订单，取餐号仅供演示</aside>
+</form></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const order=document.querySelector('form')
+let cups=1, serial=18
+function refresh(){
+  const iced=order.temp.value==='冰'
+  $('steam').setAttribute('visibility',iced?'hidden':'visible')
+  $('foam').setAttribute('visibility',iced?'hidden':'visible')
+  $('ice').setAttribute('visibility',iced?'visible':'hidden')
+  $('qty').value=cups
+  $('sum').textContent='¥'+cups*(order.size.value==='大杯'?28:24)
+  $('dec').disabled=cups===1
+  $('inc').disabled=cups===9
+}
+$('dec').onclick=()=>{cups=Math.max(1,cups-1);refresh()}
+$('inc').onclick=()=>{cups=Math.min(9,cups+1);refresh()}
+order.onchange=refresh
+const ticket=document.querySelector('dialog')
+order.onsubmit=e=>{
+  e.preventDefault()
+  if(ticket.open)return
+  $('number').textContent='A'+String(++serial).padStart(3,'0')
+  $('detail').textContent='松间拿铁 · '+order.temp.value+' · '+order.size.value+' × '+cups+'　'+$('sum').textContent
+  ticket.showModal()
+}
+ticket.onclose=()=>{order.reset();cups=1;refresh()}
+refresh()
+
+</script>
+</body>
+</html>

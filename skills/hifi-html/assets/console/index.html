@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云图 · 空间服务监控</title>
+<!-- hifi:libs tiny charts map icons -->
+<!-- hifi:styles -->
+</head><body>
+<div id="app" v-cloak>
+<header><div class="wrap row"><div class="brand"><span><glyph name="Layers" :size="24"></glyph></span>云图 <small>空间服务中心</small></div><div class="account"><span class="demo">本地演示</span><span class="avatar">林</span></div></div></header>
+<main class="wrap">
+<div class="row heading"><h1>服务监控</h1><div class="buttons"><tiny-button id="csv" :disabled="!filtered.length" @click="download"><glyph name="Download"></glyph>导出明细</tiny-button><tiny-button id="add" type="primary" @click="edit()"><glyph name="Plus"></glyph>新增服务</tiny-button></div></div>
+<section class="panels">
+<article class="card chart">
+<div class="row"><h2>调用趋势</h2><div class="period"><button v-for="d in [7,14,30]" :key="d" :aria-pressed="days===d" @click="days=d">{{d}} 天</button></div></div>
+<div class="numbers"><div><small>累计调用次数</small><strong>{{fmt(total)}}</strong></div><div><small>平均响应时间</small><strong>{{latency}} <em>ms</em></strong></div><div><small>运行中服务</small><strong>{{running.length}} <em>/ {{filtered.length}}</em></strong></div></div>
+<div id="trend" role="img" :aria-label="'近'+days+'天调用量 '+total"></div>
+</article>
+<article class="card geography"><div class="row"><h2>节点分布</h2><button id="reset" @click="fit" title="复位地图"><glyph name="LocateFixed"></glyph>复位</button></div>
+<div id="mini" aria-label="江州市模拟节点地图"></div>
+<div class="legend"><span v-for="(label,i) in states" :key="label"><i :style="{background:colors[i]}"></i>{{label}} {{filtered.filter(s=>status(s)===i).length}}</span></div></article>
+</section>
+<section class="card list">
+<div class="row tools"><h2>服务列表 <small>{{filtered.length}}</small></h2>
+<div class="fields"><tiny-input v-model="term" placeholder="搜索服务或节点" clearable></tiny-input>
+<tiny-select v-model="filter" aria-label="按状态筛选"><tiny-option v-for="s in ['全部状态',...states]" :key="s" :label="s" :value="s"></tiny-option></tiny-select></div></div>
+<div v-if="!filtered.length" class="empty">没有匹配的服务 <tiny-button type="text" @click="clear">清除筛选</tiny-button></div>
+<div v-else>
+<tiny-grid row-id="id" v-if="!small" :data="rows" :border="false" :stripe="false" auto-resize>
+<tiny-grid-column title="服务名称" min-width="218"><template #default="{row}"><button class="service" @click="edit(row)"><span class="tile" :class="'type'+types.indexOf(row.type)"><glyph :name="symbols[types.indexOf(row.type)]"></glyph></span>{{row.name}}</button></template></tiny-grid-column>
+<tiny-grid-column title="协议" field="type" width="90"></tiny-grid-column>
+<tiny-grid-column title="节点" field="zone" min-width="100"></tiny-grid-column>
+<tiny-grid-column title="状态" width="106"><template #default="{row}"><span class="flag" :style="{'--state':colors[status(row)]}"><i></i>{{states[status(row)]}}</span></template></tiny-grid-column>
+<tiny-grid-column title="调用次数" width="108" align="right"><template #default="{row}">{{fmt(sum(row))}}</template></tiny-grid-column>
+<tiny-grid-column title="响应时间" width="108" align="right"><template #default="{row}">{{row.enabled?row.ms+' ms':'—'}}</template></tiny-grid-column>
+<tiny-grid-column title="操作" width="94" align="center"><template #default="{row}"><tiny-button type="text" @click="edit(row)">管理</tiny-button></template></tiny-grid-column>
+</tiny-grid>
+<div v-else class="compact"><button class="mobile-row" v-for="row in rows" :key="row.id" @click="edit(row)"><span><b>{{row.name}}</b><small>{{row.zone}} · {{row.type}} · {{fmt(sum(row))}} 次</small></span><span class="flag" :style="{'--state':colors[status(row)]}"><i></i>{{states[status(row)]}}</span><glyph name="ChevronRight"></glyph></button></div>
+<div class="row pages"><small>共 {{filtered.length}} 条</small><tiny-pager layout="prev, pager, next" :current-page="page" :page-size="5" :total="filtered.length" @current-change="change"></tiny-pager></div>
+</div></section>
+<footer>模拟数据 · 节点布局为示意图，图表随筛选条件和服务启停更新。{{memory?'当前仅在页面内保存':'变更保存在此浏览器'}}</footer>
+</main>
+<tiny-drawer v-model:visible="open" :width="small?'94vw':'420px'" :title="draft.id?'管理服务':'新增服务'">
+<form class="config" @submit.prevent="save">
+<tiny-alert type="info" :closable="false" description="模拟配置仅保存在本地，不会发布到服务器。"></tiny-alert>
+<label>服务名称<tiny-input v-model="draft.name" maxlength="30" placeholder="例如，城市道路网"></tiny-input></label>
+<label>服务协议<tiny-select v-model="draft.type"><tiny-option v-for="t in types" :key="t" :value="t" :label="t"></tiny-option></tiny-select></label>
+<label>所在节点<tiny-select v-model="draft.zone"><tiny-option v-for="z in zones" :key="z" :value="z" :label="z"></tiny-option></tiny-select></label>
+<div class="row">启用服务<tiny-switch v-model="draft.enabled"></tiny-switch></div>
+<p v-if="error" role="alert">{{error}}</p>
+<div class="buttons"><tiny-button @click="open=false" native-type="button">取消</tiny-button><tiny-button type="primary" native-type="button" id="save" @click="save">保存配置</tiny-button></div>
+</form></tiny-drawer>
+<div v-if="notice" class="message" role="status">{{notice}}</div>
+</div>
+<!-- hifi:script -->
+</body></html>

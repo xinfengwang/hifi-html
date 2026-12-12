@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>云图 · 地理信息中台</title>
+<!-- hifi:styles -->
+</head>
+<body>
+<header>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="#347bff" d="m1 26 19 10 19-10v5L20 41 1 31z" transform="translate(0 -3)"/><path fill="#55afff" d="m1 15 19 10 19-10v5L20 30 1 20z"/><path fill="#2780ff" d="M1 11 20 1l19 10-19 10Z"/><path fill="#79d9ff" d="M1 11 20 1l6 3-13 7 13 7-6 3Z"/><path fill="white" d="m13 11 7-3.8 7 3.8-7 3.8Z"/></svg>云图<span>地理信息中台</span></div>
+<nav><button data-act="home" data-icon="map" class="active">地图工作台</button><button data-act="catalog" data-icon="database">数据目录</button><button data-act="analysis" data-icon="scan">空间分析</button><button data-act="notes" data-icon="pin">我的标绘</button></nav>
+<div class="account"><span class="online"><i></i>离线演示</span><button data-act="help" data-icon="help" title="使用帮助"></button><span class="avatar">林</span></div>
+</header>
+<main>
+<div id="shade" data-act="side"></div>
+<aside id="side">
+<div class="row head"><h2><span data-icon="layers"></span>图层管理</h2><button class="square" data-icon="collapse" title="收起图层面板" data-act="side"></button></div>
+<div class="find"><label class="searchline"><span data-icon="search"></span><input type="search" id="filter" placeholder="搜索图层" aria-label="搜索图层"></label></div>
+<div id="tree"></div>
+<section class="bases"><h3>底图样式</h3><div id="baseList"></div></section>
+</aside>
+<section id="map" aria-label="交互地图">
+<canvas id="city" tabindex="0" aria-label="江州市模拟地图，用方向键平移，加减键缩放，数据目录可选择具体点位"></canvas>
+<div id="marks"></div>
+<div id="bar">
+<button data-icon="layers" title="图层管理" data-act="side" class="float" id="expand"></button>
+<div id="lookup">
+<form id="query" class="float"><span data-icon="search"></span><input type="search" autocomplete="off" placeholder="搜索地点、设施或经纬度" aria-label="搜索地点、设施或经纬度" id="keyword"><button title="查询" data-icon="arrow" class="go"></button></form>
+<div id="matches" class="float" hidden></div>
+</div>
+<div class="float" id="tools"><button data-icon="pin" data-act="pin">标绘</button><button data-icon="ruler" data-act="distance">测距</button><button data-icon="area" data-act="area">测面</button><b></b><button data-icon="download" data-act="export">导出</button></div>
+</div>
+<div id="hint" class="float" aria-live="polite" hidden></div>
+<div id="tooltip" hidden></div>
+<div id="analysis" class="float" hidden></div>
+<div id="east">
+<button class="float compass" title="回到江州市全图" data-act="home"><small>N</small><svg width="20" height="23" viewBox="0 0 24 30"><path d="M12 0 22 28 12 22Z" fill="#a3acbe"/><path d="M12 0 2 28 12 22Z" fill="#e54955"/></svg></button>
+<div class="float vertical"><button title="放大" data-act="plus" data-icon="plus"></button><button title="缩小" data-act="minus" data-icon="minus"></button></div>
+<div class="float vertical"><button title="初始视图" data-act="home" data-icon="aim"></button><button title="全屏地图" data-act="full" data-icon="expand"></button></div>
+</div>
+<div class="float" id="legend"></div>
+<div id="scale"></div>
+<footer><span><span data-icon="pin"></span>江州市<span class="muted">模拟地图</span></span><span id="coord"></span><span id="level"></span><span class="source">本地模拟坐标系 · 仅供演示</span></footer>
+</section>
+</main>
+<dialog id="pop" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status"></div>
+<!-- hifi:script -->
+</body></html>

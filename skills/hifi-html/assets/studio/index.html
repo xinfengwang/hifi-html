@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma · 项目空间</title>
+<!-- hifi:styles -->
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 36 36" width="35" aria-hidden="true"><path fill="currentColor" d="M4 3h31l-6 9H4zm0 12h23l-6 9H4zm0 12h15l-6 8H4z"/></svg>Forma</div>
+  <nav aria-label="主导航"><button data-view="all">项目空间</button><button data-view="stars">我的收藏</button><button data-view="tasks">我的任务</button></nav>
+  <div class="profile"><span class="avatar">林</span>林夏</div>
+</div></header>
+<main class="wrap">
+  <div class="heading"><h1><span id="title">项目空间</span><small id="count"></small></h1><button class="primary" id="create">新建项目</button></div>
+  <div class="toolbar">
+    <div id="filters" role="group" aria-label="筛选"></div>
+    <div class="tools">
+      <label class="search"><input id="search" type="search" aria-label="搜索" placeholder="搜索项目" autocomplete="off"><kbd>/</kbd></label>
+      <label class="sort"><select id="sort" aria-label="项目排序"><option value="order">默认排序</option><option value="due">截止日期</option><option value="name">项目名称</option></select></label>
+      <div id="layouts" role="group" aria-label="显示方式"><button aria-label="网格视图" data-layout="grid"></button><button aria-label="列表视图" data-layout="list"></button></div>
+    </div>
+  </div>
+  <section id="results" aria-label="查询结果"></section>
+  <footer>Forma Studio <span>演示数据 · <span id="storage">仅保存在此浏览器</span></span></footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<div id="notice" role="status"></div>
+<!-- hifi:script -->
+</body></html>

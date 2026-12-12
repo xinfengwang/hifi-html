@@ -1,0 +1,11 @@
+.test-env/
+.agents/
+.claude/
+.DS_Store
+Thumbs.db
+dist/hifi-html-kit.zip
+tools/vendor/node_modules/
+/gis/
+node_modules/
+.env
+.env.*

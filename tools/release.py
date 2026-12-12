@@ -1,6 +1,6 @@
 """Build the two installable editions and an uncompressed working tree inside a shareable ZIP."""
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from hashlib import sha256
 
 root = Path(__file__).resolve().parents[1]
@@ -8,8 +8,11 @@ dist = root / 'dist'
 dist.mkdir(exist_ok=True)
 skill = root / 'skills' / 'hifi-html'
 core = ['SKILL.md', 'agents/openai.yaml', 'scripts/pack.mjs',
-        'references/opentiny.md', 'references/patterns.md']
-for example in ('studio', 'gis'):
+        'references/opentiny.md', 'references/patterns.md',
+        'scripts/plan.mjs', 'scripts/theme.mjs', 'scripts/review.cjs',
+        'assets/themes.json', 'assets/scenes.json', 'assets/roam/flow.json',
+        'references/design.md', 'references/flows.md', 'references/review.md']
+for example in ('studio', 'gis', 'roam'):
     core += [f'assets/{example}/{name}' for name in ('index.html','style.css','app.js')]
 extra = ['references/libraries.md','assets/console/index.html','assets/console/style.css','assets/console/app.js']
 extra += ['assets/vendor/'+name for name in (
@@ -25,7 +28,10 @@ for name in ['SKILL.md','references/opentiny.md']:
 def package(target, files, prefix):
     with ZipFile(target, 'w', ZIP_DEFLATED, compresslevel=9) as z:
         for name,data in files.items():
-            z.writestr(prefix+'/'+name,data)
+            info = ZipInfo(prefix+'/'+name, (2026, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
     with ZipFile(target) as z:
         assert z.testzip() is None
         assert len(z.namelist()) == len(files)
@@ -36,7 +42,8 @@ def package(target, files, prefix):
 package(dist/'hifi-html.zip', full, 'hifi-html')
 package(dist/'hifi-html-lite.zip', lite, 'hifi-html')
 kit={'skills/hifi-html/'+name:data for name,data in full.items()}
-for name in ('README.md','SHARE.md','start.html','index.html','install.mjs','dist/hifi-html.zip',
+for name in ('README.md','README.en.md','examples/roam.html','examples/roam.png',
+             'examples/walkthrough.gif','tools/check-site.cjs','tools/check-v3.cjs','SHARE.md','start.html','index.html','install.mjs','dist/hifi-html.zip',
              'dist/hifi-html-lite.zip','examples/gis.png','tools/check-gis.cjs','examples/coffee.html','examples/coffee.png','examples/studio.html',
              'examples/studio.png','examples/console.html','examples/console.png','tools/release.py',
              'tools/smoke.cjs','tools/check-libs.cjs','tools/measure.cjs','tools/vendor/build.mjs',

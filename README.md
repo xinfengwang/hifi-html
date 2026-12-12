@@ -1,25 +1,31 @@
-# HiFi HTML
+# HiFi HTML 3.0
 
-把一句需求、一张截图或一份 PRD 交给 Codex 或 Claude Code，生成**可以操作、可以离线打开的单文件 HTML 原型**。把成品发给同事，对方用浏览器就能试。
+简体中文 · [English](README.en.md)　｜　[在线体验](https://xinfengwang.github.io/hifi-html/start.html) · [试用八种风格](https://xinfengwang.github.io/hifi-html/start.html#styles) · [下载标准版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html.zip) · [下载轻量版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-lite.zip)
 
-**[在线体验四个示例](https://xinfengwang.github.io/hifi-html/start.html)** · [下载标准版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html.zip) · [下载轻量版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-lite.zip) · [查看技能指令](skills/hifi-html/SKILL.md)
+把一句需求、一张截图或一份 PRD 发给 Codex 或 Claude Code，生成**可交互的单文件 HTML 原型**。同事把文件拖进浏览器就能评审，断网也能操作。
 
-## 先试一个例子
+[![山行实录，切换主题、选路线、改成两人并提交模拟预订](examples/walkthrough.gif)](https://xinfengwang.github.io/hifi-html/examples/roam.html)
 
-在 [云图 GIS 工作台](https://xinfengwang.github.io/hifi-html/) 搜索 **博物馆**，点开蓝色图标，选择 **周边分析**，把半径从 1,500 米调到 5,000 米。观察地图上的圆和结果列表如何同步变化。还可以添加自己的标记，导出 GeoJSON。
+**[亲手试一次山行预订](https://xinfengwang.github.io/hifi-html/examples/roam.html)**　选“山野”，打开第一条路线，人数调到 2，核对总价 ¥1,360。用虚构昵称预订，刷新后取消，返回原日期查看余量恢复。发现、收藏、路线详情、填写预订、回执和订单这六个视图都在同一个 HTML 里。
 
-[![云图 GIS 工作台，左侧切换图层，右侧地图支持查找、标绘、测距和测面](examples/gis.png)](https://xinfengwang.github.io/hifi-html/)
-
-想生成类似页面，可以在 Codex 里复制这段需求。
+## 安装后发给助手
 
 ```text
-$hifi-html 做一个中文地理信息中台，以地图为主，左侧管理图层。
-支持搜索设施、开关图层、测距测面、标绘和周边分析。
-调整半径时同步更新地图与点位列表，允许导出 GeoJSON。
-用虚构城市和模拟数据，手机端把图层收进抽屉，交付一个离线 HTML。
+$hifi-html 做一个周末旅行预订应用，中文界面，Bento 布局。
+支持按路线筛选、收藏、选择日期和人数，显示对应余位和总价。
+下单后可返回订单，取消只退回一次余位。使用模拟数据。
+交付一个离线 HTML，在桌面和手机上验证下单、刷新和取消。
 ```
 
-想直接拿到图中的成品，可在 [GIS 源文件页](https://github.com/xinfengwang/hifi-html/blob/main/index.html) 点击 **Download raw file**，再用浏览器打开下载的 `index.html`。示例使用模拟坐标，量测结果仅供体验。
+## 3.0 新功能
+
+| 能力 | 使用方式 |
+| --- | --- |
+| [八种视觉风格](https://xinfengwang.github.io/hifi-html/start.html#styles) | 对同一应用切换极简、Linear、企业中台、科技大屏、GIS、科研、Bento 和 Material，比较排版、密度与配色 |
+| [十类场景](skills/hifi-html/assets/scenes.json) | 根据中英文关键词推荐布局、主流程和验收条件。覆盖地理信息、运营、旅行、零售、预约、审批、仓储、科研、协作和品牌展示。可手动指定 |
+| [多页面交互](skills/hifi-html/references/flows.md) | 单文件内用地址栏片段导航，共享状态，支持浏览器前进和后退 |
+| 业务规则 | 预订按日期计算库存。监控中新服务从零次调用开始，无采样时不显示虚构延迟 |
+| [可选浏览器检查](skills/hifi-html/references/review.md) | 在多个屏宽运行操作步骤，输出截图和报告。可比对参考 PNG，在副本中尝试修复 viewport 和常见宽度问题 |
 
 ## 安装
 
@@ -35,9 +41,9 @@ npx skills add xinfengwang/hifi-html --skill hifi-html
 
 | 版本 | 下载大小 | 适合的需求 |
 | --- | ---: | --- |
-| [标准版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html.zip) | 约 1.21 MiB | 带 49 个 TinyVue 组件，以及 ECharts、Leaflet、Lucide。适合管理台、地图和数据分析 |
-| [轻量版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-lite.zip) | 约 41 KiB | 原生 HTML、CSS 和 JS，包含 GIS 和项目工作台模板。适合轻量演示 |
-| [完整体验包](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-kit.zip) | 约 4.88 MiB | 含两个安装包、四个示例和维护工具。解压后双击 `start.html` |
+| [标准版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html.zip) | 约 1.24 MiB | 带 49 个 TinyVue 组件，以及 ECharts、Leaflet、Lucide。适合管理台、地图和数据分析 |
+| [轻量版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-lite.zip) | 约 70 KiB | 原生 HTML、CSS 和 JS，保留主题、场景、多页面示例与检查脚本，省去第三方库。适合轻量演示 |
+| [完整体验包](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-kit.zip) | 约 5.6 MiB | 含两个安装包、五个示例和维护工具。解压后双击 `start.html` |
 
 标准版和轻量版同名，选一个即可。解压后将整个 `hifi-html` 文件夹放到下表中的一个位置。已有同名技能时先备份旧版。
 
@@ -55,12 +61,14 @@ node install.mjs codex
 node install.mjs claude
 ```
 
-手动复制和打开示例不需要 Node.js。使用随附打包器或本地安装脚本需要 Node.js 18+，无需在项目中执行 `npm install`。调用模型可能需要联网。
+手动复制和打开示例不需要 Node.js。使用场景规划器、随附打包器或本地安装脚本需要 Node.js 18+，无需在项目中执行 `npm install`。调用模型可能需要联网。
 
-## 更多可操作的示例
+## 五个示例
 
 | 在线示例 | 试一试 | 技术选型 |
 | --- | --- | --- |
+| [山行 Roam](https://xinfengwang.github.io/hifi-html/examples/roam.html) | 改日期、选人数、预订、刷新、取消 | 多页面路由、主题切换、本地存储 |
+| [云图 GIS](https://xinfengwang.github.io/hifi-html/) | 搜索“博物馆”，调整周边分析半径，导出 GeoJSON | 原生 SVG、模拟地理数据 |
 | [空间服务监控](https://xinfengwang.github.io/hifi-html/examples/console.html) | 筛选“高延迟”，观察地图、趋势图和列表，再导出 CSV | Vue 3、TinyVue、ECharts、Leaflet、Lucide |
 | [Forma 项目空间](https://xinfengwang.github.io/hifi-html/examples/studio.html) | 新建项目，添加并勾选任务，点击“审核通过” | 原生 JS、SVG、本地存储 |
 | [松间咖啡](https://xinfengwang.github.io/hifi-html/examples/coffee.html) | 选冰饮、大杯、两杯，核对 ¥56，提交后查看模拟取餐号 | 移动优先布局、联动插画 |
@@ -75,7 +83,20 @@ node install.mjs claude
 <a href="https://xinfengwang.github.io/hifi-html/examples/coffee.html"><img src="examples/coffee.png" width="320" alt="松间咖啡自取点单页"></a>
 </details>
 
-所有示例均使用模拟数据。标记、项目或服务配置在浏览器允许时保存在本机。建议使用虚构内容，示例不会发起真实支付或服务发布。
+所有示例均使用模拟数据。订单、标记、项目或服务配置在浏览器允许时保存在本机。建议使用虚构内容，示例不会发起真实支付或服务发布。
+
+[![云图 GIS 工作台，左侧切换图层，右侧地图支持查找、标绘、测距和测面](examples/gis.png)](https://xinfengwang.github.io/hifi-html/)
+
+想生成类似页面，可以在 Codex 里复制这段需求。
+
+```text
+$hifi-html 做一个中文地理信息中台，以地图为主，左侧管理图层。
+支持搜索设施、开关图层、测距测面、标绘和周边分析。
+调整半径时同步更新地图与点位列表，允许导出 GeoJSON。
+用虚构城市和模拟数据，手机端把图层收进抽屉，交付一个离线 HTML。
+```
+
+想直接拿到图中的成品，可在 [GIS 源文件页](https://github.com/xinfengwang/hifi-html/blob/main/index.html) 点击 **Download raw file**，再用浏览器打开下载的 `index.html`。示例使用模拟坐标，量测结果仅供体验。
 
 ## 如何让结果更贴近项目
 
@@ -93,6 +114,19 @@ node install.mjs claude
 
 HiFi HTML 是独立社区项目，采用 [Agent Skills](https://agentskills.io/specification) 目录结构。标准版包含 [TinyVue](https://github.com/opentiny/tiny-vue) 的选用组件。也可查阅 [OpenTiny 官方技能](https://github.com/opentiny/agent-skills)。
 
+## 在本机复现
+
+从仓库或体验包的根目录执行。第一条命令只输出规划建议。第二条把附带的山行模板打包成 `demo.html`，已有同名文件时会停止。第三条检查常见外链和脚本语法。最后一条可选，需要本机的 Playwright 与 Chrome 或 Chromium。
+
+```sh
+node skills/hifi-html/scripts/plan.mjs "多页面旅行预订" --theme bento
+node skills/hifi-html/scripts/pack.mjs skills/hifi-html/assets/roam demo.html
+node skills/hifi-html/scripts/pack.mjs --check demo.html
+node skills/hifi-html/scripts/review.cjs demo.html --flow skills/hifi-html/assets/roam/flow.json --out hifi-review
+```
+
+浏览器检查只用于可信的本地文件。山行用例有 16 个步骤，其他项目要修改选择器与断言。加 `--fix` 后，工具会对可处理的问题生成修复副本并复测。请在截图和实际操作中确认结果。模型调用可能需要联网，示例和打包器可以离线运行。
+
 <details>
 <summary>从源码复现示例和构建安装包</summary>
 
@@ -103,6 +137,7 @@ node skills/hifi-html/scripts/pack.mjs skills/hifi-html/assets/gis index.html --
 node skills/hifi-html/scripts/pack.mjs skills/hifi-html/assets/console examples/console.html --force
 node skills/hifi-html/scripts/pack.mjs skills/hifi-html/assets/studio examples/studio.html --force
 node skills/hifi-html/scripts/pack.mjs --check index.html
+node skills/hifi-html/scripts/pack.mjs skills/hifi-html/assets/roam examples/roam.html --force
 python tools/release.py
 ```
 
@@ -112,6 +147,8 @@ python tools/release.py
 node tools/smoke.cjs
 node tools/check-gis.cjs
 node tools/check-libs.cjs
+node tools/check-v3.cjs
+node tools/check-site.cjs
 node tools/measure.cjs
 ```
 

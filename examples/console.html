@@ -1480,13 +1480,13 @@ footer{text-align:center;padding:16px 0 26px;font-size:12px}
 <tiny-grid-column title="节点" field="zone" min-width="100"></tiny-grid-column>
 <tiny-grid-column title="状态" width="106"><template #default="{row}"><span class="flag" :style="{'--state':colors[status(row)]}"><i></i>{{states[status(row)]}}</span></template></tiny-grid-column>
 <tiny-grid-column title="调用次数" width="108" align="right"><template #default="{row}">{{fmt(sum(row))}}</template></tiny-grid-column>
-<tiny-grid-column title="响应时间" width="108" align="right"><template #default="{row}">{{row.enabled?row.ms+' ms':'—'}}</template></tiny-grid-column>
+<tiny-grid-column title="响应时间" width="108" align="right"><template #default="{row}">{{row.enabled&&row.ms?row.ms+' ms':'—'}}</template></tiny-grid-column>
 <tiny-grid-column title="操作" width="94" align="center"><template #default="{row}"><tiny-button type="text" @click="edit(row)">管理</tiny-button></template></tiny-grid-column>
 </tiny-grid>
 <div v-else class="compact"><button class="mobile-row" v-for="row in rows" :key="row.id" @click="edit(row)"><span><b>{{row.name}}</b><small>{{row.zone}} · {{row.type}} · {{fmt(sum(row))}} 次</small></span><span class="flag" :style="{'--state':colors[status(row)]}"><i></i>{{states[status(row)]}}</span><glyph name="ChevronRight"></glyph></button></div>
 <div class="row pages"><small>共 {{filtered.length}} 条</small><tiny-pager layout="prev, pager, next" :current-page="page" :page-size="5" :total="filtered.length" @current-change="change"></tiny-pager></div>
 </div></section>
-<footer>模拟数据 · 节点布局为示意图，图表随筛选条件和服务启停更新。{{memory?'当前仅在页面内保存':'变更保存在此浏览器'}}</footer>
+<footer>模拟数据 · 节点布局为示意图，历史调用按日期保留，新服务无历史；平均响应时间仅统计已采样的运行中服务。{{memory?'当前仅在页面内保存':'变更保存在此浏览器'}}</footer>
 </main>
 <tiny-drawer v-model:visible="open" :width="small?'94vw':'420px'" :title="draft.id?'管理服务':'新增服务'">
 <form class="config" @submit.prevent="save">
@@ -1512,13 +1512,27 @@ const nodes=[['江北',148,262],['临江',183,440],['湖西',295,135],['东城',
 const zones=nodes.map(n=>n[0])
 const names=['基础地形瓦片','土地利用现状','城市道路网络','地名地址检索','遥感影像底图','水系分布数据','公园绿地查询','建筑轮廓服务','公交站点查询','公共文化设施','行政区划边界','步行路线规划']
 const init=names.map((name,i)=>({id:i+1,name,zone:zones[i],type:types[i%4],ms:[38,64,326,55,0,112,231,87,78,65,45,0][i],enabled:![4,11].includes(i)}))
-const record=({name,id,type,ms,zone,enabled})=>({name,id,type,ms,zone,enabled})
+const record=({name,id,type,ms,zone,enabled,history})=>({name,id,type,ms,zone,enabled,history})
 const key='yuntu-service-demo-v1'
 const fmt=n=>n.toLocaleString('zh-CN')
 const status=row=>!row.enabled?2:row.ms>200?1:0
 const traffic=[32,48,42,55,42,33,48,63,47,54,39,45,64,58,42,40,55,72,56,47,52,67,77,58,65,88,63,71,86,93]
+function dayKey(offset){
+ const d=new Date()
+ return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()+offset)/86400000
+}
+// Historical observations are separate from the current switch. New services have no samples.
+function restore(raw){
+ const row=record(raw)
+ const original=init.find(s=>s.id===row.id)
+ if(Array.isArray(row.history))row.history=row.history.filter(s=>s&&Number.isInteger(s.day)&&Number.isSafeInteger(s.calls)&&s.calls>=0).slice(-30)
+ else row.history=original?.enabled?traffic.map((n,i)=>({day:dayKey(i-29),calls:Math.round((n+8*Math.sin(i+row.id))*((row.id*29)%48+18))})):[]
+ if(!row.history.length)row.ms=0
+ return row
+}
 function volumes(row,days){
- return traffic.map((n,i)=>row.enabled?Math.round((n+8*Math.sin(i+row.id))*((row.id*29)%48+18)):0).slice(-days)
+ const history=new Map(row.history.map(s=>[s.day,s.calls]))
+ return Array.from({length:days},(_,i)=>history.get(dayKey(i+1-days))||0)
 }
 function makeMap(){
  const map=L.map('mini',{crs:L.CRS.Simple,zoomControl:false,zoomSnap:0.1,minZoom:-1.7,maxZoom:1.5,scrollWheelZoom:false,maxBounds:[[-160,-200],[720,1100]],attributionControl:false})
@@ -1538,23 +1552,27 @@ function makeMap(){
 const app=createApp({
  components:{Glyph},
  setup(){
-  const services=ref(init),memory=ref(false),term=ref(''),filter=ref('全部状态'),days=ref(14),page=ref(1)
+  const services=ref(init.map(restore)),memory=ref(false),term=ref(''),filter=ref('全部状态'),days=ref(14),page=ref(1)
   const open=ref(false),draft=ref({}),error=ref(''),notice=ref(''),small=ref(innerWidth<980)
   let map,chart,markers,timer
   try{
    const last=JSON.parse(localStorage.getItem(key))
-   if(Array.isArray(last)&&last.length&&last.every(r=>r&&typeof r.name==='string'&&zones.includes(r.zone)&&types.includes(r.type)&&Number.isFinite(r.ms)&&Number.isSafeInteger(r.id)))services.value=last.map(record)
+   if(Array.isArray(last)&&last.length&&last.every(r=>r&&typeof r.name==='string'&&zones.includes(r.zone)&&types.includes(r.type)&&Number.isFinite(r.ms)&&Number.isSafeInteger(r.id)))services.value=last.map(restore)
+   if(!Array.isArray(last)||services.value.some(r=>!last.some(s=>s&&s.id===r.id&&Array.isArray(s.history))))localStorage.setItem(key,JSON.stringify(services.value))
   }catch{memory.value=true}
   const filtered=computed(()=>services.value.filter(r=>(filter.value==='全部状态'||states[status(r)]===filter.value)&&(r.name+r.zone+r.type).toLowerCase().includes(term.value.trim().toLowerCase())))
   const running=computed(()=>filtered.value.filter(r=>r.enabled))
   const rows=computed(()=>filtered.value.slice((page.value-1)*5,page.value*5).map(record))
-  const latency=computed(()=>Math.round(running.value.reduce((v,r)=>v+r.ms,0)/(running.value.length||1)))
+  const latency=computed(()=>{
+   const measured=running.value.filter(r=>r.ms>0)
+   return measured.length?Math.round(measured.reduce((v,r)=>v+r.ms,0)/measured.length):'—'
+  })
   const sum=r=>volumes(r,days.value).reduce((a,b)=>a+b,0)
   const total=computed(()=>filtered.value.reduce((v,r)=>v+sum(r),0))
   const change=n=>{page.value=Number(n)||1}
   function clear(){term.value='';filter.value='全部状态';page.value=1}
   function edit(row){
-   draft.value=row?record(row):{name:'',type:types[0],zone:zones[0],ms:48,enabled:true}
+   draft.value=row?record(row):{name:'',type:types[0],zone:zones[0],ms:0,enabled:true,history:[]}
    error.value='';open.value=true
   }
   function save(){
@@ -1563,7 +1581,6 @@ const app=createApp({
    if(!r.name||r.name.length>30){error.value='请填写 1 至 30 个字符的服务名称';return}
    if(services.value.some(s=>s.id!==r.id&&s.name===r.name)){error.value='服务名称已存在，请换一个名称';return}
    if(!types.includes(r.type)||!zones.includes(r.zone)){error.value='请选择服务协议和节点';return}
-   if(r.enabled&&!r.ms)r.ms=65
    if(r.id)services.value=services.value.map(s=>s.id===r.id?r:s)
    else{r.id=Date.now();services.value=[r,...services.value];clear()}
    try{localStorage.setItem(key,JSON.stringify(services.value))}catch{memory.value=true}
@@ -1600,7 +1617,7 @@ const app=createApp({
   }
   function download(){
    const cell=v=>'"'+String(v).replace(/^[\s]*[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"'
-   const csv=[['服务名称','协议','节点','状态','近'+days.value+'天调用次数','平均响应时间(ms)'],...filtered.value.map(r=>[r.name,r.type,r.zone,states[status(r)],sum(r),r.enabled?r.ms:''])].map(a=>a.map(cell).join(',')).join('\r\n')
+   const csv=[['服务名称','协议','节点','状态','近'+days.value+'天调用次数','平均响应时间(ms)'],...filtered.value.map(r=>[r.name,r.type,r.zone,states[status(r)],sum(r),r.enabled&&r.ms?r.ms:''])].map(a=>a.map(cell).join(',')).join('\r\n')
    const a=document.createElement('a')
    a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='空间服务-模拟明细.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
   }

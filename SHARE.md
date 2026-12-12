@@ -1,4 +1,4 @@
-# HiFi HTML 分享素材
+# HiFi HTML 3.0 分享素材
 
 ## 一句话介绍
 
@@ -18,5 +18,7 @@
 2. 接下来 10 秒打开咖啡示例，改成冰饮、大杯、两杯，提交并展示取餐号。
 3. 再用 10 秒切到项目空间，搜索 Orbit、打开详情、勾选任务，展示进度变化。
 4. 最后 5 秒展示安装目录和调用词 `$hifi-html`。
+
+[山行演示动图](examples/walkthrough.gif) · [八种风格在线切换](https://xinfengwang.github.io/hifi-html/start.html#styles)
 
 配图可选 [桌面截图](examples/studio.png) 和 [手机截图](examples/coffee.png)。[在线体验](https://xinfengwang.github.io/hifi-html/start.html) · [下载技能](https://github.com/xinfengwang/hifi-html/releases/latest)。本项目为独立社区作品，示例使用模拟数据。

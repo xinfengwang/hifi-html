@@ -2,54 +2,133 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HiFi HTML · 高保真交互原型</title>
+<meta name="description" content="用 HiFi HTML 把一句需求、截图或 PRD 变成可以离线操作的网页原型。在线切换八种设计风格，体验五个完整示例。">
+<title>HiFi HTML 3.0 · 交互原型工作室</title>
 <style>
-*{box-sizing:border-box}
-body{margin:auto;background:#f7f7f3;color:#17171a;font:16px/1.65 Arial,"Microsoft YaHei",sans-serif;max-width:1440px;padding:0 5%}
-nav,footer,.row,a,.logo,button{display:flex;align-items:center}
-nav,footer{justify-content:space-between;padding:25px 0;border-bottom:1px solid #d9d9d3}
-.logo{font:bold 23px Arial;letter-spacing:-1px;gap:10px}
-.logo span{background:#4938ec;color:white;padding:6px 9px;letter-spacing:-2px;border-radius:10px}
-a,button{font:600 14px/1.5 Arial,"Microsoft YaHei",sans-serif;color:inherit;cursor:pointer;text-decoration:none}
-nav a{gap:6px}
-a:hover{color:#4938ec}
-main{display:grid;grid-template-columns:42% 58%;align-items:center;margin:6vw auto}
-.kicker{color:#4938ec;font:bold 13px Arial;letter-spacing:2px}
-h1{font-size:clamp(34px,4.2vw,62px);line-height:1.22;letter-spacing:-.055em;margin:20px 0}
-h1 span{color:#4938ec}
-p{color:#53535f;max-width:390px;margin:0 25px 25px 0}
-.row{gap:10px;flex-wrap:wrap}
-.row a,button{padding:13px 18px;border:1px solid #cdcdd4;border-radius:10px;background:white;gap:12px}
-.row a:first-child,button{background:#1b1b20;color:white;border-color:transparent}
-.row a:first-child:hover,button:hover{background:#4938ec}
-figure{margin:0;position:relative;padding:7% 9% 9% 1%;background:radial-gradient(ellipse at 57% 64%,#dcd5ff,transparent 70%)}
-img{display:block;width:100%;border-radius:13px;box-shadow:0 12px 34px #25244117;border:1px solid #14132b12}
-.phone{position:absolute;right:0;width:22%;bottom:0}
-.phone img{border:5px solid #191920;border-radius:20px}
-section{display:grid;grid-template-columns:1fr 1fr;gap:6%;border-top:1px solid #d9d9d3;padding:30px 0 36px}
-h2{font-size:22px;letter-spacing:-.04em;margin:0 0 16px}
-article p{margin:6px 0;max-width:100%;font-size:15px}
-code{background:#eaeae6;padding:3px 6px;border-radius:5px;overflow-wrap:anywhere}
-button{padding:9px 13px;margin-top:16px}
-footer{border-top:1px solid #d9d9d3;border-bottom:none;font-size:13px;color:#65656f;gap:15px}
-@media(max-width:900px){main,section{grid-template-columns:1fr;gap:28px}main{margin:44px 0}h1{font-size:clamp(36px,8vw,56px)}.row a{padding:12px 14px}p{margin-right:0}.logo{font-size:19px}.phone img{border-width:3px;border-radius:11px}footer{flex-wrap:wrap}nav{padding:16px 0}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#faf9f6;color:#182621;font:15px/1.65 Arial,"Microsoft YaHei",sans-serif}
+.wrap{width:min(1220px,90%);margin:auto}
+nav,footer,.row,a.btn,.logo,button,.heading,.controls,.browser,.actions{display:flex;align-items:center}
+nav,footer,.heading,.controls{justify-content:space-between;gap:16px}
+nav,footer{padding:23px 0}
+nav{border-bottom:1px solid #dedfd9}
+.logo{font:750 24px Arial;letter-spacing:-1.3px;gap:10px}
+.logo i{background:#144d3f;color:#d1fca1;font:700 20px Arial;line-height:37px;text-align:center;width:40px;letter-spacing:-2px;border-radius:10px}
+.logo small{font:600 12px Arial;color:#326455;letter-spacing:0;background:#e1eddf;padding:4px 7px;border-radius:5px}
+nav .row{gap:30px}
+a,button{font:600 14px/1.45 Arial,"Microsoft YaHei",sans-serif;color:inherit;cursor:pointer;text-decoration:none}
+a:hover{color:#307361}button:hover{background:#ebefe9}
+.hero{display:grid;grid-template-columns:43% 55%;justify-content:space-between;align-items:center;padding:74px 0 82px}
+.kicker{color:#396c5e;font:700 12px Arial;letter-spacing:2.4px}
+h1{font-size:clamp(34px,4.05vw,60px);line-height:1.23;letter-spacing:-.06em;margin:20px 0}
+h1 span{color:#166551}
+p{color:#59675f;max-width:395px;margin:0 18px 24px 0;font-size:16px}
+.row,.actions{gap:10px;flex-wrap:wrap}
+a.btn,button{padding:12px 17px;border:1px solid #d4dbd4;border-radius:9px;background:#fff;gap:14px;justify-content:center}
+a.primary,button.primary{background:#124c3d;color:white;border-color:transparent}
+a.primary:hover,button.primary:hover{background:#23725c}
+.hero small{display:block;color:#66776f;margin-top:18px}
+.frame{background:white;box-shadow:0 18px 44px #2a462019,0 1px 3px #112f2014;border:1px solid #d9e1db;border-radius:16px;overflow:hidden;min-width:0}
+.browser{font:12px Arial;gap:6px;padding:11px 15px;color:#65786c;border-bottom:1px solid #d9e1db}
+.browser i{height:8px;width:8px;background:#d0d9d0;border-radius:50%}.browser span{margin:auto}.browser a{font-size:12px;color:#296552}
+.frame img{display:block;width:100%}
+section{border-top:1px solid #dce0db;padding:50px 0 60px}
+h2{font-size:clamp(25px,2.6vw,38px);line-height:1.3;margin:7px 0 0;letter-spacing:-1px}
+.heading{margin-bottom:24px;align-items:end}.heading p{margin:0;max-width:480px;font-size:14px}
+.lab{display:grid;grid-template-columns:220px minmax(0,1fr);gap:30px}
+#tabs{display:flex;flex-direction:column;gap:7px}
+#tabs button{justify-content:flex-start;border-color:transparent;background:none;text-align:left;gap:13px;padding:11px}
+#tabs button[aria-pressed=true]{background:#fff;border-color:#c3d7cb;box-shadow:0 3px 12px #14371d08}
+#tabs button:hover{background:#edf2ea}#tabs i{display:inline-block;width:31px;height:31px;background:linear-gradient(135deg,var(--c) 52%,var(--d) 52%);border-radius:8px;box-shadow:inset 0 0 0 1px #14222312;flex:none}
+#tabs small{display:block;color:#627269;font-size:11px;font-weight:400}
+#preview{position:relative;width:100%;aspect-ratio:1240/820;overflow:hidden;background:white}
+iframe{border:0;width:1240px;height:820px;transform-origin:0 0}
+.controls{padding:14px 0;font-size:14px;color:#446258}.controls a{white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{display:block;background:white;border-radius:14px;border:1px solid #dbe1da;overflow:hidden;transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile img{width:100%;aspect-ratio:1.47;display:block;object-fit:cover;object-position:center 34%}
+.tile:last-child img{object-position:center 10%}
+.tile div{padding:16px}.tile b{font-size:17px}.tile small{display:block;margin-top:6px;color:#65736a;line-height:1.65;font-weight:400;font-size:13px}
+.install{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+article p{margin:14px 0;max-width:100%;font-size:15px}
+code{background:#ebece6;padding:3px 6px;border-radius:5px;overflow-wrap:anywhere}
+article button{padding:10px 14px;margin-top:6px}
+footer{border-top:1px solid #d9d9d3;font-size:13px;color:#5a6962;flex-wrap:wrap}
+:focus-visible{outline:3px solid #397b5e;outline-offset:3px}
+@media(max-width:1000px){
+.hero{grid-template-columns:1fr 1fr;gap:18px}.hero h1{font-size:4.5vw}
+.lab{grid-template-columns:minmax(0,1fr);gap:15px}#tabs{display:grid;grid-template-columns:repeat(4,1fr)}#tabs button{gap:7px}#tabs small{display:none}
+.tiles{grid-template-columns:1fr 1fr}nav .row{gap:16px}
+}
+@media(max-width:760px){
+.hero,.install{grid-template-columns:minmax(0,1fr);gap:30px}.hero{padding:42px 0}.hero h1{font-size:clamp(34px,8.6vw,50px)}
+.heading{display:block}.heading p{margin-top:12px}section{padding:32px 0}
+.logo{font-size:20px;gap:6px}.logo i{font-size:18px;line-height:32px;width:34px}nav{padding:16px 0}nav .row a:not(:last-child){display:none}
+#tabs{grid-template-columns:1fr 1fr;gap:3px}#tabs button{padding:6px 10px}#tabs i{width:22px;height:22px}
+.controls{font-size:12px}.controls a{font-size:12px}.tile div{padding:12px}.tile b{font-size:15px}
+.actions a.btn{padding:12px}.tiles{gap:10px}
+}
+@media(max-width:370px){.tiles{grid-template-columns:1fr}.logo small{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="logo"><span>&lt;/&gt;</span> HiFi HTML</div><a download href="dist/hifi-html.zip">下载标准版 ↓</a></nav>
-<main><div><div class="kicker">AGENT SKILL &nbsp; / &nbsp; 2.0</div>
-<h1>说出你的想法，<br>做成<span>能点的网页。</span></h1>
-<p>把需求或截图交给编程助手，生成高保真交互原型。只需分享一个 HTML 文件，打开就能试用。</p>
-<div class="row"><a href="examples/console.html">空间服务监控 ↗</a><a href="index.html">GIS 工作台 ↗</a><a href="examples/studio.html">项目空间 ↗</a><a href="examples/coffee.html">咖啡点单 ↗</a></div></div>
-<figure><a href="examples/studio.html"><img src="examples/studio.png" alt="打开 Forma 项目管理示例"></a><a class="phone" href="examples/coffee.html"><img src="examples/coffee.png" alt="打开松间咖啡手机示例"></a></figure></main>
-<section><article><h2>01　把技能放进助手</h2><p>标准版内置 TinyVue、ECharts、Leaflet、Lucide。只用原生网页可选<a style="display:inline;color:#4938ec" download href="dist/hifi-html-lite.zip">轻量版 ↓</a>。两个版本任选其一。</p><p>解压下载包，把 <code>hifi-html</code> 整个文件夹复制到对应目录，再新建会话。</p><p>Codex　<code>~/.agents/skills/</code></p><p>Claude Code　<code>~/.claude/skills/</code></p><p>Windows 可用 <code>%USERPROFILE%</code> 替换 <code>~</code>。</p></article>
-<article><h2>02　复制这条需求试试</h2><p id="prompt">$hifi-html 用 TinyVue 和 ECharts 做仓储管理台，筛选仓库后库存走势、缺货预警和列表同步变化，支持入库校验与导出。交付离线 HTML。</p>
-<div class="row"><button id="copy">复制需求</button><span id="status" role="status"></span></div></article></section>
-<footer><span>HiFi HTML　·　独立社区作品</span><span>示例使用模拟数据，离线体验不会发起真实交易。</span></footer>
+<div class="wrap">
+<nav><div class="logo"><i>&lt;/&gt;</i> HiFi HTML <small>v3.0</small></div><div class="row"><a href="#styles">风格实验室</a><a href="#examples">案例库</a><a href="#install">安装方法</a><a href="https://github.com/xinfengwang/hifi-html">GitHub ↗</a></div></nav>
+<main>
+<div class="hero"><div><div class="kicker">AGENT SKILL　 /　CODEX + CLAUDE CODE</div>
+<h1>从一句需求，<br>到<span>能操作的网页。</span></h1>
+<p>把想法、截图或产品文档交给编程助手。生成的原型装进一个 HTML 文件，发给同事，断网也能试。</p>
+<div class="actions"><a class="btn primary" href="examples/roam.html">体验山行预订 ↗</a><a class="btn" download href="dist/hifi-html.zip">下载标准版 ↓</a></div><small>8 种设计风格　 /　10 类业务场景　 /　5 个交互示例</small></div>
+<div class="frame"><div class="browser"><i></i><i></i><i></i><span>ROAM　/　山行 · 预订流程</span><a href="examples/roam.html">打开 ↗</a></div>
+<a href="examples/roam.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/roam.png"><img alt="切换界面风格，选择路线和人数，查看模拟订单" src="examples/walkthrough.gif"></picture></a></div></div>
+<section id="styles"><div class="heading"><div><div class="kicker">01　/　STYLE LAB</div><h2>同一条路线，八种设计</h2></div><p>切换风格，比较布局、留白和信息密度。右侧预览可以直接操作，手机上建议打开完整页面。</p></div>
+<div class="lab"><div id="tabs" role="group" aria-label="预览风格"></div><div><div class="frame" id="preview"><iframe id="stage" title="山行交互预览" src="examples/roam.html"></iframe></div><div class="controls"><span id="caption" aria-live="polite"></span><a id="open" href="examples/roam.html">打开完整页面 ↗</a></div></div></div></section>
+<section id="examples"><div class="heading"><div><div class="kicker">02　/　MORE DEMOS</div><h2>再试四个真实操作</h2></div><p>每个示例都能单独保存。地图和业务数据均为模拟数据。</p></div>
+<div class="tiles">
+<a class="tile" href="index.html"><img src="examples/gis.png" alt="GIS 工作台"><div><b>地理信息中台 ↗</b><small>搜索博物馆，调整半径，查看周边点位。</small></div></a>
+<a class="tile" href="examples/console.html"><img src="examples/console.png" alt="空间服务监控"><div><b>空间服务监控 ↗</b><small>筛选高延迟节点，导出对应的明细。</small></div></a>
+<a class="tile" href="examples/studio.html"><img src="examples/studio.png" alt="设计项目空间"><div><b>设计项目空间 ↗</b><small>创建项目，添加任务，勾选并审核。</small></div></a>
+<a class="tile" href="examples/coffee.html"><img src="examples/coffee.png" alt="松间拿铁"><div><b>松间咖啡 ↗</b><small>选冰饮、大杯、两杯，核对合计 ¥56。</small></div></a>
+</div></section>
+<section id="install"><div class="install"><article><div class="kicker">03　/　INSTALL</div><h2>装进你的助手</h2>
+<p>解压后把 <code>hifi-html</code> 文件夹复制到一个技能目录，再打开新会话。Windows 可用 <code>%USERPROFILE%</code> 替换 <code>~</code>。</p>
+<p>Codex　<code>~/.agents/skills/</code></p><p>Claude Code　<code>~/.claude/skills/</code></p>
+<div class="actions"><a class="btn primary" download href="dist/hifi-html.zip">标准版 ↓</a><a class="btn" download href="dist/hifi-html-lite.zip">轻量版 ↓</a></div>
+<p>两版都含八套主题。标准版另含 TinyVue、ECharts、Leaflet 和 Lucide。任选其一。</p></article>
+<article><div class="kicker">04　/　TRY IT</div><h2>复制这条需求</h2><p id="prompt">$hifi-html 用模块展陈风格做一个周末旅行预订网站。能按类型筛选路线、收藏、选日期和人数、提交模拟订单，取消后恢复余位。用一个离线 HTML 串起整个流程，验收手机和桌面交互。</p>
+<div class="actions"><button id="copy">复制需求</button><span id="status" role="status"></span></div>
+<p>Claude Code 中将开头的调用词改成 <code>/hifi-html</code>。</p></article></div></section>
+</main><footer><span>HiFi HTML　·　独立社区作品</span><a href="https://github.com/xinfengwang/hifi-html/blob/main/README.en.md">English README ↗</a></footer>
+</div>
 <script>
-document.querySelector('#copy').onclick=async()=>{
- const p=document.querySelector('#prompt'), status=document.querySelector('#status')
- try{await navigator.clipboard.writeText(p.textContent);status.textContent='已复制'}
- catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);status.textContent='已选中，请手动复制'}
+const $=id=>document.getElementById(id)
+const looks=[
+ ['bento','模块展陈','Bento grid','17634d','c2ebcf','大幅主卡聚焦推荐路线，其他路线并排展示。'],
+ ['minimal','极简产品','Minimal','e9e9eb','3275d6','让主图占满一行，降低首屏的信息密度。'],
+ ['linear','协作空间','Linear','23262e','ada9f7','深色紧凑列表便于连续查看和收藏。'],
+ ['enterprise','企业中台','Enterprise','286ade','d5e4ff','用紧凑行对齐价格，筛选区独立呈现。'],
+ ['screen','数据大屏','Command center','102942','35e2e3','深底配高对比图块，在宽屏同时展示更多项目。'],
+ ['geo','空间工作台','GIS','398cc6','c9e6dc','主画布靠左，辅助信息在右侧纵向排布。'],
+ ['research','学术研究','Research','365e46','efebd6','衬线标题和扩展描述，适合逐行阅读。'],
+ ['material','移动应用','Material','7852bd','ddcdfc','圆角和宽松分组让触控区域更清晰。']
+]
+function show(k){
+ const item=looks.find(t=>t[0]===k)||looks[0]
+ for(const el of $('tabs').children)el.setAttribute('aria-pressed',el.dataset.key===item[0])
+ $('caption').textContent=item[5];$('open').href='examples/roam.html?theme='+item[0]
+ $('stage').src=$('open').href
+}
+for(const [key,title,en,a,b] of looks){
+ const btn=document.createElement('button');btn.dataset.key=key
+ btn.innerHTML='<i style="--c:#'+a+';--d:#'+b+'"></i><span>'+title+'<small>'+en+'</small></span>'
+ btn.onclick=()=>show(key);$('tabs').append(btn)
+}
+show('bento')
+new ResizeObserver(()=>$('stage').style.transform='scale('+$('preview').clientWidth/1240+')').observe($('preview'))
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('prompt').textContent);$('status').textContent='已复制'}
+ catch{const r=document.createRange();r.selectNodeContents($('prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('status').textContent='已选中，请手动复制'}
 }
 </script></body></html>

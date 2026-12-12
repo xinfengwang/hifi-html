@@ -1,6 +1,6 @@
 ---
 name: hifi-html
-description: 从一句话、PRD、截图或已有前端项目生成或改造高保真、可点击的 HTML 原型，默认交付离线单文件。支持中后台、GIS 和数据看板。Use for responsive interactive HTML demos, screenshot-to-HTML, product flows, and OpenTiny or TinyVue frontend prototypes. 仅问组件 API、后端实现或静态图片时无需触发。
+description: 从一句话、PRD、截图或已有前端项目生成或改造高保真、可点击的 HTML 原型，默认交付离线单文件。支持多页面预订、审批、中后台、GIS 和数据看板，按场景选择主题并验证业务流程。Use for responsive interactive HTML demos, screenshot-to-HTML, product flows, and OpenTiny or TinyVue frontend prototypes. 仅问组件 API、后端实现或静态图片时无需触发。
 ---
 
 # HiFi HTML
@@ -13,12 +13,20 @@ description: 从一句话、PRD、截图或已有前端项目生成或改造高�
 - 给了项目就先看相邻页面、路由、主题、依赖和已有文案。用户只要预览时独立输出 HTML，明确要求接入工程时遵循现有栈和构建流程。涉及 OpenTiny、TinyVue、TinyPro 或 GenUI 时读 [OpenTiny 对照](references/opentiny.md)。
 - 缺少非关键细节时选合理的场景、数据与视觉方向继续。只有材料缺失导致无法还原或操作范围有实质歧义时才追问。
 
+## 选择场景和主题
+
+以用户明确要求、已有设计和截图为准。需要推断布局时，参考 [场景与视觉决策](references/design.md)。有 Node.js 18+ 时可运行 `node "<skill>/scripts/plan.mjs" "不含敏感信息的需求摘要"`，用返回的场景、模板、主题、流程和验收条件做起点。它只做本地关键词匹配，不执行生成。遇到多个候选时按用户主要操作取舍，未命中就从任务设计。可用 `--scene`、`--theme` 覆盖，`--list` 查看选项。
+
+无 Node 时按需查 [十类场景](assets/scenes.json) 和 [八个主题](assets/themes.json)。使用打包器时可在样式槽前加 `<!-- hifi:theme bento -->`，在 CSS 里使用对应变量。落实版式、密度、字阶和导航差异。只在需要比较风格时加载多套主题。
+
 ## 把需求变成可以走完的流程
 
 1. 在内部用一句话描述谁要完成什么，列出首屏信息、主操作及完成时能看见的结果。逐一对应用户明确要求。比如预约要从选时段走到确认单，已选时段和总价要一路一致，允许返回修改。
 2. 有截图时按原尺寸比对大区块位置、留白、基线、字体字重、色值和图片裁切，再推断小屏重排。多张图先识别同一对象在不同状态的变化。看不见的流程做最小合理补全，交付时点明推断。
 3. 无参考时根据业务选择版式和一个有辨识度的视觉焦点，见 [场景与验收](references/patterns.md)。从真实任务组织信息，使用领域内可信的名称、日期、数值和素材，去除解释“本页能做什么”的演示文案。用少量 CSS 变量定义颜色、字阶、间距、圆角。统一图标笔画与交互反馈，保证正文对比度和清晰焦点。
 4. 为每个可见操作实现“触发 → 状态更新 → 可见反馈 → 返回或纠错”。同一份数据派生列表、计数、筛选和详情。表单保留输入并就地校验，空结果给恢复路径。弹窗可用键盘关闭，关闭后恢复焦点。移除无意义的假按钮、空链接和只有提示的伪提交。涉及外部操作默认仅做本地模拟并标明，避免真实支付、发信、登录或泄露凭证。使用 textContent 或转义动态文本，持久化不可用时保留内存交互。
+
+涉及多页面或数据变更时读 [导航和业务规则](references/flows.md)。单文件优先用 hash 路由，能前进、后退、刷新和恢复。参考 [山行多页面示例](assets/roam/index.html) 和同目录的 app.js、style.css。按稳定 ID 共享状态，区分草稿、已提交记录与历史快照。核对数量、价格、余量，测试重复提交、取消和刷新。新对象不能凭空出现历史指标。
 
 ## 选组件和模板
 
@@ -37,5 +45,7 @@ node "<skill>/scripts/pack.mjs" --check "<输出路径>/prototype.html"
 ```
 
 打包内联样式、脚本和声明过的库，不解析任意第三方依赖。目标存在时会拒绝覆盖，确认是本次可替换的产物才加 `--force`。检查仅覆盖常见静态外链和经典脚本语法，不能代替浏览器。做项目画廊、任务管理时可选读或复制 [工作台示例](assets/studio/index.html) 及同目录的 style.css、app.js，再按任务改造。只复制需要的源文件到项目中，勿改动技能目录。
+
+有 Playwright 和 Chrome 或 Chromium 时，按 [浏览器检查](references/review.md) 为可信的本地产物写主流程断言。参考 [山行测试](assets/roam/flow.json)，按实际页面改写后运行 `node "<skill>/scripts/review.cjs" "prototype.html" --flow flow.json --out checks/first --size 1440x900,390x844`。有同尺寸 PNG 可加 `--reference` 和图片路径。结合报告与截图修复源文件，重新打包复测。`--fix` 只尝试在副本补 viewport 或修正常见宽度问题，确认布局再采用。
 
 交付前在可用浏览器中打开**最终产物**，检查至少一个桌面宽度和一个手机宽度，操作主流程、取消或错误路径、空状态和恢复，检查控制台、网络依赖与横向溢出。发现问题就修复复测。无法运行浏览器时检查源码并说明未实测。最终给出文件链接、打开方法、一条最短体验路径、模拟数据和验证边界。只在用户要求发布时发布。

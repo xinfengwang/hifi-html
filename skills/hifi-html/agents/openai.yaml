@@ -1,4 +1,4 @@
 interface:
-  display_name: "HiFi HTML · 高保真交互原型"
-  short_description: "从一句需求、设计稿或现有项目生成可离线打开的高保真交互 HTML"
-  default_prompt: "用 $hifi-html 做一个中文设计项目工作台，支持搜索、收藏、新建和任务进度，交付可离线打开的单文件 HTML。"
+  display_name: "HiFi HTML 3.0 · 高保真交互原型"
+  short_description: "从需求或截图生成可离线操作的 HTML，支持八种风格、多页面流程与浏览器检查"
+  default_prompt: "用 $hifi-html 做一个中文旅行预订应用，能筛选、收藏、预订和取消，核对价格与余量，交付可离线打开的单文件 HTML。"

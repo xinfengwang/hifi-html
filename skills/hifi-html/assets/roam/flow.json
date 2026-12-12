@@ -1,0 +1,71 @@
+[
+  {
+    "action": "click",
+    "selector": "[data-filter=\"山野\"]"
+  },
+  {
+    "action": "count",
+    "selector": ".route",
+    "value": 2
+  },
+  {
+    "action": "click",
+    "selector": "a[href=\"#trip/0\"]"
+  },
+  {
+    "action": "visible",
+    "selector": "#options"
+  },
+  {
+    "action": "click",
+    "selector": "[data-add=\"1\"]"
+  },
+  {
+    "action": "text",
+    "selector": "#amount",
+    "value": "1,360"
+  },
+  {
+    "action": "click",
+    "selector": "[data-action=\"book\"]"
+  },
+  {
+    "action": "fill",
+    "selector": "input[name=\"alias\"]",
+    "value": "云杉"
+  },
+  {
+    "action": "click",
+    "selector": "main form .primary"
+  },
+  {
+    "action": "text",
+    "selector": "h1",
+    "value": "预订成功"
+  },
+  {
+    "action": "reload"
+  },
+  {
+    "action": "click",
+    "selector": "[data-cancel]"
+  },
+  {
+    "action": "click",
+    "selector": "dialog [value=\"yes\"]"
+  },
+  {
+    "action": "text",
+    "selector": "h1",
+    "value": "已取消"
+  },
+  {
+    "action": "click",
+    "selector": "a[href=\"#trip/0\"]"
+  },
+  {
+    "action": "text",
+    "selector": ".dates button:first-child",
+    "value": "余 6 位"
+  }
+]

@@ -3,6 +3,7 @@
 import { readFile, writeFile, mkdir, realpath } from 'node:fs/promises'
 import { resolve, dirname, join } from 'node:path'
 import { Script } from 'node:vm'
+import { paint } from './theme.mjs'
 
 const read = file => readFile(file, 'utf8')
 function check(html) {
@@ -17,7 +18,7 @@ function check(html) {
   const doc = html.replace(script, '').replace(/<!--[\s\S]*?-->/g, '')
   if (!/<html\b/i.test(doc) || !/<\/html\s*>/i.test(doc)) problems.add('Missing html element')
   if (!/<meta\b[^>]*\bname\s*=\s*["']?viewport\b/i.test(doc)) problems.add('Missing viewport')
-  if (/<!--\s*hifi:(?:styles|script|libs)\b/.test(html)) problems.add('Unfilled pack slot')
+  if (/<!--\s*hifi:(?:styles|script|libs|theme)\b/.test(html)) problems.add('Unfilled pack slot')
   for (const [tag] of doc.matchAll(/<(?:img|source|link|video|audio|iframe|object|image|use|embed)\b[^>]*>/gi)) {
     for (const [, value] of tag.matchAll(/\s(?:src|srcset|href|xlink:href|poster|data)\s*=\s*["']?([^\s"'>]+)/gi)) {
       if (!/^(?:data:|#)/i.test(value)) problems.add('External asset ' + value.slice(0, 80))
@@ -85,7 +86,7 @@ async function main(args) {
     throw Error('Expected one styles slot followed by one script slot')
   if (/<\/style\b/i.test(css) || /<\/script\b/i.test(js))
     throw Error('Escape literal closing tags in CSS or JS before inlining')
-  const result = (await includeLibraries(html)).replace(script, () => '<script>\n' + js + '\n</script>')
+  const result = (await includeLibraries(paint(html))).replace(script, () => '<script>\n' + js + '\n</script>')
                      .replace(styles, () => '<style>\n' + css + '\n</style>')
   check(result)
   await mkdir(dirname(dest), {recursive:true})

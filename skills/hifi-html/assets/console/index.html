@@ -31,13 +31,13 @@
 <tiny-grid-column title="节点" field="zone" min-width="100"></tiny-grid-column>
 <tiny-grid-column title="状态" width="106"><template #default="{row}"><span class="flag" :style="{'--state':colors[status(row)]}"><i></i>{{states[status(row)]}}</span></template></tiny-grid-column>
 <tiny-grid-column title="调用次数" width="108" align="right"><template #default="{row}">{{fmt(sum(row))}}</template></tiny-grid-column>
-<tiny-grid-column title="响应时间" width="108" align="right"><template #default="{row}">{{row.enabled?row.ms+' ms':'—'}}</template></tiny-grid-column>
+<tiny-grid-column title="响应时间" width="108" align="right"><template #default="{row}">{{row.enabled&&row.ms?row.ms+' ms':'—'}}</template></tiny-grid-column>
 <tiny-grid-column title="操作" width="94" align="center"><template #default="{row}"><tiny-button type="text" @click="edit(row)">管理</tiny-button></template></tiny-grid-column>
 </tiny-grid>
 <div v-else class="compact"><button class="mobile-row" v-for="row in rows" :key="row.id" @click="edit(row)"><span><b>{{row.name}}</b><small>{{row.zone}} · {{row.type}} · {{fmt(sum(row))}} 次</small></span><span class="flag" :style="{'--state':colors[status(row)]}"><i></i>{{states[status(row)]}}</span><glyph name="ChevronRight"></glyph></button></div>
 <div class="row pages"><small>共 {{filtered.length}} 条</small><tiny-pager layout="prev, pager, next" :current-page="page" :page-size="5" :total="filtered.length" @current-change="change"></tiny-pager></div>
 </div></section>
-<footer>模拟数据 · 节点布局为示意图，图表随筛选条件和服务启停更新。{{memory?'当前仅在页面内保存':'变更保存在此浏览器'}}</footer>
+<footer>模拟数据 · 节点布局为示意图，历史调用按日期保留，新服务无历史；平均响应时间仅统计已采样的运行中服务。{{memory?'当前仅在页面内保存':'变更保存在此浏览器'}}</footer>
 </main>
 <tiny-drawer v-model:visible="open" :width="small?'94vw':'420px'" :title="draft.id?'管理服务':'新增服务'">
 <form class="config" @submit.prevent="save">

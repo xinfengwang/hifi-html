@@ -1,0 +1,92 @@
+[
+  {
+    "id": "geo",
+    "name": "地理信息",
+    "theme": "geo",
+    "starter": "gis",
+    "match": "地理信息|GIS|测绘|遥感|空间分析|图层|标绘|周边查询|地图|map viewer|spatial",
+    "flow": "定位 → 选点 → 分析 → 导出",
+    "check": "明确坐标顺序、距离单位、投影及选中范围。关闭图层后结果数同步更新。"
+  },
+  {
+    "id": "operations",
+    "name": "数据运营",
+    "theme": "enterprise",
+    "starter": "console",
+    "match": "监控|数据分析|服务监控|仪表盘|大屏|数据看板|可视化|驾驶舱|dashboard|monitoring|analytics",
+    "flow": "筛选 → 钻取 → 对照明细 → 导出",
+    "check": "历史只来自事件，新建对象从零开始，停用不回写历史。导出范围标注清楚。"
+  },
+  {
+    "id": "travel",
+    "name": "旅行预订",
+    "theme": "bento",
+    "starter": "roam",
+    "match": "旅行|出行|旅拍|行程|民宿|旅游|度假|travel|trip planner|booking",
+    "flow": "发现 → 详情 → 选择日期 → 预订 → 取消",
+    "check": "按日期扣减库存，取消只回补一次，保留订单快照与金额。"
+  },
+  {
+    "id": "commerce",
+    "name": "零售餐饮",
+    "theme": "material",
+    "starter": "custom",
+    "match": "零售|电商|购物|点单|咖啡|下单|商品|shop|checkout|cart",
+    "flow": "规格 → 加购 → 结算 → 回执",
+    "check": "规格计价、数量上限、库存校验和重复提交保护。"
+  },
+  {
+    "id": "health",
+    "name": "预约排班",
+    "theme": "material",
+    "starter": "custom",
+    "match": "医院|门诊|排班|挂号|预约|clinic|appointment",
+    "flow": "查时段 → 填写 → 确认 → 改期",
+    "check": "占位冲突可恢复，只用虚构信息，不接入实际个人记录。"
+  },
+  {
+    "id": "workflow",
+    "name": "业务审批",
+    "theme": "enterprise",
+    "starter": "custom",
+    "match": "审批|财务|报销|ERP|CRM|运营后台|客户管理|approval|invoice",
+    "flow": "待办 → 详情 → 同意或驳回 → 审批历史",
+    "check": "权限、驳回理由、重复操作与待办数联动。"
+  },
+  {
+    "id": "logistics",
+    "name": "仓储物流",
+    "theme": "enterprise",
+    "starter": "custom",
+    "match": "物流|仓库|仓储|库存|仓管|配送|inventory|logistics|warehouse",
+    "flow": "筛选仓库 → 明细 → 出入库 → 流水核对",
+    "check": "不能超库存出库。汇总按期初、入库、出库、期末核对。"
+  },
+  {
+    "id": "research",
+    "name": "科研教育",
+    "theme": "research",
+    "starter": "custom",
+    "match": "科研|论文|实验室|学术|文献|课程|research|education|laboratory",
+    "flow": "检索 → 过滤 → 比较 → 下载",
+    "check": "保留版本、来源、单位与缺失值。模拟分析须说明。"
+  },
+  {
+    "id": "team",
+    "name": "团队协作",
+    "theme": "linear",
+    "starter": "studio",
+    "match": "协作|看板|项目管理|任务|项目空间|kanban|project|task|issue",
+    "flow": "项目 → 任务 → 负责人 → 完成验收",
+    "check": "区分本人任务与团队任务，空清单不能显示为完成。"
+  },
+  {
+    "id": "showcase",
+    "name": "品牌展示",
+    "theme": "minimal",
+    "starter": "custom",
+    "match": "品牌|官网|作品集|落地页|宣传页|展览|portfolio|landing|product page",
+    "flow": "浏览 → 案例或规格 → 选择 → 留资确认",
+    "check": "保留返回位置，表单可修改，外发默认模拟。"
+  }
+]

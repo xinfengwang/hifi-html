@@ -5,3 +5,5 @@ skills/hifi-html/assets/vendor/* -text linguist-vendored
 examples/console.html -text linguist-generated
 examples/studio.html -text linguist-generated
 index.html -text linguist-generated
+*.gif binary
+examples/roam.html -text linguist-generated

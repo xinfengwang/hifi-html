@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山野志 · 第 18 期 — 纸间校样</title>
+<!-- hifi:styles -->
+</head>
+<body>
+<header>
+ <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path fill="#c44427" d="M1 5h7l7 4v21L1 24zM17 9l14-6v21l-14 6zM9 1l10 4-4 2-6-3z"/></svg>
+ <b>纸间</b><i></i><h1>山野志 <span> / </span> 第 18 期</h1><small>三校</small>
+ <span id="status" role="status"></span>
+ <button id="export" class="dark"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出意见</button>
+</header>
+<main>
+ <aside id="sheets"><h2>页面 <small>内文选页</small><button class="close" aria-label="关闭页面列表">×</button></h2>
+ <nav aria-label="选择跨页"></nav>
+ <footer>第 18 期 · 模拟校样</footer></aside>
+ <section id="workspace" aria-label="校样预览">
+  <div class="tools">
+   <button id="list" aria-label="页面列表"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16"/></svg></button>
+   <button id="prev" aria-label="上一跨页"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+   <span id="number"></span>
+   <button id="next" aria-label="下一跨页"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+   <i></i>
+   <button id="minus" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+   <button id="fit" title="恢复适应窗口大小">适应</button>
+   <button id="plus" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+   <button id="comments" aria-label="审校意见"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h5"/></svg><span></span></button>
+  </div>
+  <div id="stage" tabindex="0" aria-label="可滚动的样张"><div id="spread">
+   <div id="plate"><canvas width="880" height="1280" aria-label="山野志封绘"></canvas><div id="cover"></div></div>
+   <article></article>
+  </div></div>
+  <div id="caption"></div>
+ </section>
+ <aside id="notes">
+  <h2>审校意见 <small id="total"></small><button class="close" aria-label="关闭意见">×</button></h2>
+  <div id="filters"><button id="open">待处理</button><button id="all">全部</button></div>
+  <div id="threads"></div>
+  <form><textarea maxlength="160" aria-label="添加本跨页意见" placeholder="添加本跨页意见…"></textarea>
+  <div><span id="storage">仅保存在此浏览器</span><button type="submit" disabled class="dark">添加意见</button></div></form>
+ </aside>
+ <button id="shade" hidden aria-label="收起面板"></button>
+</main>
+<!-- hifi:script -->
+</body></html>

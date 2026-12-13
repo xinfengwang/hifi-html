@@ -71,6 +71,47 @@ async function compare(p,screen,ref){
   return {changedRatio:changed/(w*h),png:c.toDataURL().split(',')[1]}
  },[data+screen.toString('base64'),data+fs.readFileSync(ref).toString('base64')])
 }
+// Evidence for a human design pass. Never gate a build on a styling preference.
+function visualReview(){
+ const notes=[]
+ const rect=el=>el.getBoundingClientRect()
+ const visible=el=>{
+  const r=rect(el)
+  return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&
+   (el.checkVisibility?el.checkVisibility({opacityProperty:true,visibilityProperty:true}):getComputedStyle(el).visibility==='visible')
+ }
+ const boxes=[...document.querySelectorAll('div,article,section,aside,li,fieldset,header,figure,nav,main,form')].filter(visible)
+ const panels=boxes.filter(el=>{
+  const r=rect(el)
+  if(r.width<118||r.height<66)return false
+  const css=getComputedStyle(el)
+  return parseFloat(css.borderTopLeftRadius)>=10&&(css.boxShadow!=='none'||parseFloat(css.borderTopWidth)>0||
+    css.backgroundImage!=='none'||!['transparent','rgba(0, 0, 0, 0)'].includes(css.backgroundColor))
+ })
+ const nested=panels.filter(el=>panels.some(parent=>parent!==el&&parent.contains(el))).length
+ if(nested>=3)notes.push({code:'nested-panels',count:nested,review:'圆角容器多层嵌套，检查内层能否用间距或分隔线替代。'})
+ const groups=new Map()
+ for(const el of panels){
+  const siblings=groups.get(el.parentElement)||[]
+  siblings.push(el)
+  groups.set(el.parentElement,siblings)
+ }
+ for(const group of groups.values()){
+  const similar=group.filter(el=>Math.abs(rect(el).width-rect(group[0]).width)<5&&Math.abs(rect(el).height-rect(group[0]).height)<10)
+  if(similar.length>=4){
+   notes.push({code:'equal-panels',count:similar.length,review:'同尺寸容器集中出现。适合商品或作品比较，工作台需确认主任务是否突出。'})
+   break
+  }
+ }
+ const gradients=boxes.filter(el=>/gradient\(/.test(getComputedStyle(el).backgroundImage)).length
+ if(gradients>=4)notes.push({code:'gradients',count:gradients,review:'检查渐变是否区分了信息，保留插图和品牌所需的效果。'})
+ const copy=[...document.querySelectorAll('h1,h2,h3,p,button,small,span')].filter(visible)
+ const stock=copy.filter(el=>/赋能未来|开启.{0,6}新纪元|一站式解决方案|重新定义.{0,8}体验|unlock your potential|revolutionize your/i.test(el.innerText))
+ if(stock.length)notes.push({code:'generic-copy',review:'主张能否用具体的作品、对象、时间或动作说明？'})
+ const small=copy.filter(el=>el.innerText.trim().length>=18&&parseFloat(getComputedStyle(el).fontSize)<11)
+ if(small.length>=2)notes.push({code:'small-text',count:small.length,review:'检查长段落的可读性，缩略图或缩放画布可例外。'})
+ return notes
+}
 async function review(browser,file,phase){
  const results=[]
  for(const [width,height] of sizes){
@@ -114,6 +155,7 @@ async function review(browser,file,phase){
    await p.evaluate(()=>document.fonts.ready)
    await p.waitForTimeout(480)
    await inspect('first')
+   const visualNotes=await p.evaluate(visualReview)
    const screen=await p.screenshot({path:path.join(out,shot+'.png')})
    let comparison
    if(reference&&width===sizes[0][0]&&height===sizes[0][1]){
@@ -129,7 +171,7 @@ async function review(browser,file,phase){
     catch(e){log('flow','Step '+(completed+1)+' '+e.message);break}
    }
    if(steps.length)await p.screenshot({path:path.join(out,shot+'-end.png')})
-   results.push({width,height,completed,comparison,issues})
+   results.push({width,height,completed,comparison,visualNotes,issues})
   }catch(e){log('load',e.message);results.push({width,height,issues})}
   finally{await ctx.close()}
  }
@@ -158,6 +200,8 @@ async function main(){
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2))
   const n=results.reduce((s,r)=>s+r.issues.length,0)
   console.log(path.basename(input),results.map(r=>r.width+'px '+(r.completed||0)+' steps').join(', '),n+' findings',path.join(out,'report.json'))
+  const tips=results.reduce((sum,r)=>sum+(r.visualNotes?.length||0),0)
+  if(tips)console.log(tips+' design notes in report.json (advisory)')
   if(n)process.exitCode=1
  }finally{await browser.close()}
 }

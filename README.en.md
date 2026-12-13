@@ -1,8 +1,14 @@
-# HiFi HTML 3.0
+# HiFi HTML 3.1
 
 [简体中文](README.md) · English　｜　[Live demos](https://xinfengwang.github.io/hifi-html/start.html) · [Try eight themes](https://xinfengwang.github.io/hifi-html/start.html#styles) · [Standard ZIP](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html.zip) · [Lite ZIP](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-lite.zip)
 
-Give Codex or Claude Code a brief, screenshot, or product spec. HiFi HTML guides the agent to build an **interactive prototype in one offline HTML file**. Anyone with a browser can open it.
+**Turn one sentence into an interactive, high-fidelity HTML prototype. No frontend framework knowledge required.**
+
+[Install the skill](#install) in Codex or Claude Code and describe what someone should be able to do. You can also attach a screenshot, a spec or an existing project. The default output is a single HTML file you can open offline.
+
+```text
+$hifi-html Make a weekend trip page where I can pick a date and party size, see the total, book and cancel.
+```
 
 [![Roam recording showing theme switching, trip selection, pricing and booking](examples/walkthrough.gif)](https://xinfengwang.github.io/hifi-html/examples/roam.html)
 
@@ -25,24 +31,25 @@ For manual installation, choose one edition and extract the entire `hifi-html` f
 
 - [Standard](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html.zip) includes 49 TinyVue components plus ECharts, Leaflet and Lucide. The packer inlines only the selected library groups. A native page can skip every group.
 - [Lite](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-lite.zip) keeps the themes, scenario planner, native examples and review tools. It omits third-party bundles and the monitoring template.
-- [Offline kit](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-kit.zip) contains both ZIPs, five runnable demos, source and maintenance tools. Open `start.html`. From the kit or repository root, `node install.mjs codex` or `node install.mjs claude` copies Standard into a new personal skill directory.
+- [Offline kit](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-kit.zip) contains both ZIPs, six runnable demos, source and maintenance tools. Open `start.html`. From the kit or repository root, `node install.mjs codex` or `node install.mjs claude` copies Standard into a new personal skill directory.
 
 Manual installation and viewing the output need no Node.js. The bundled installer, planner and packer use Node.js 18+ with no package installation. Your agent may need a network connection for model inference.
 
-## First prompt
+## Keep working on the same prototype
 
-```text
-$hifi-html Build a weekend travel booking app in English with a Bento layout.
-Let people filter and save trips, choose a date and party size, then book.
-Show availability and the total. Cancelling must release the seats only once.
-Use fictional data. Deliver one offline HTML file and test the booking,
-reload and cancellation flow at desktop and phone sizes.
-```
+Give the agent the current HTML and ask for one change at a time.
+
+- **Refine the design.** “Keep the total and booking button visible on mobile without covering the last trip.”
+- **Extend the flow.** “If the selected date is sold out, suggest the next available date and keep the party size.”
+- **Prepare for development.** “List the views, components, data fields and acceptance tests. Identify which actions need a backend.”
+
+When you're ready, ask the agent to integrate the approved page into your existing project and reuse its components. Keep the original HTML for comparison. Production booking still requires real inventory, authorization and order services.
 
 ## What you can try
 
 | Demo | Interaction |
 | --- | --- |
+| [Print proof](https://xinfengwang.github.io/hifi-html/examples/proof.html) | Locate comments in the manuscript, resolve and reopen them, then export the notes. |
 | [Roam](https://xinfengwang.github.io/hifi-html/examples/roam.html) | Navigate six linked views, switch themes, book and cancel. |
 | [GIS workspace](https://xinfengwang.github.io/hifi-html/) | Search for 博物馆, change the analysis radius and export GeoJSON. |
 | [Service monitor](https://xinfengwang.github.io/hifi-html/examples/console.html) | Filter the map, chart and table together. New services start with zero calls and no invented latency. |
@@ -52,6 +59,12 @@ reload and cancellation flow at desktop and phone sizes.
 [![Geospatial workspace with layers, map and analysis tools](examples/gis.png)](https://xinfengwang.github.io/hifi-html/)
 
 All data is simulated. Use fictitious inputs. Where available, browser storage keeps local changes. The demos have no payment processing or backend synchronization.
+
+## Design for the task
+
+[Try the print proof](https://xinfengwang.github.io/hifi-html/examples/proof.html) in your browser. Select highlighted text to locate the matching comment, resolve it, reopen it or export the notes. The editorial content is fictional.
+
+The planner separates the task (`surface` and `composition`) from the visual theme. Booking a trip and reviewing refund requests need different layouts. The browser report adds optional `visualNotes` for repetitive containers, excessive decoration, generic copy and small text. Use the screenshot and brief to decide whether to change the design.
 
 ## How it works
 

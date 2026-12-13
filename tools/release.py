@@ -12,7 +12,7 @@ core = ['SKILL.md', 'agents/openai.yaml', 'scripts/pack.mjs',
         'scripts/plan.mjs', 'scripts/theme.mjs', 'scripts/review.cjs',
         'assets/themes.json', 'assets/scenes.json', 'assets/roam/flow.json',
         'references/design.md', 'references/flows.md', 'references/review.md']
-for example in ('studio', 'gis', 'roam'):
+for example in ('studio', 'gis', 'roam', 'proof'):
     core += [f'assets/{example}/{name}' for name in ('index.html','style.css','app.js')]
 extra = ['references/libraries.md','assets/console/index.html','assets/console/style.css','assets/console/app.js']
 extra += ['assets/vendor/'+name for name in (
@@ -43,6 +43,7 @@ package(dist/'hifi-html.zip', full, 'hifi-html')
 package(dist/'hifi-html-lite.zip', lite, 'hifi-html')
 kit={'skills/hifi-html/'+name:data for name,data in full.items()}
 for name in ('README.md','README.en.md','examples/roam.html','examples/roam.png',
+             'examples/proof.html','examples/proof.png','tools/check-design.cjs',
              'examples/walkthrough.gif','tools/check-site.cjs','tools/check-v3.cjs','SHARE.md','start.html','index.html','install.mjs','dist/hifi-html.zip',
              'dist/hifi-html-lite.zip','examples/gis.png','tools/check-gis.cjs','examples/coffee.html','examples/coffee.png','examples/studio.html',
              'examples/studio.png','examples/console.html','examples/console.png','tools/release.py',

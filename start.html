@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="用 HiFi HTML 把一句需求、截图或 PRD 变成可以离线操作的网页原型。在线切换八种设计风格，体验五个完整示例。">
-<title>HiFi HTML 3.0 · 交互原型工作室</title>
+<meta name="description" content="不用懂前端框架，在 Codex 或 Claude Code 里用一句话生成可交互的高保真 HTML。试用六个示例，继续改设计或交给开发。">
+<title>HiFi HTML 3.1 · 一句话生成高保真 HTML</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#faf9f6;color:#182621;font:15px/1.65 Arial,"Microsoft YaHei",sans-serif}
@@ -44,7 +44,7 @@ h2{font-size:clamp(25px,2.6vw,38px);line-height:1.3;margin:7px 0 0;letter-spacin
 #preview{position:relative;width:100%;aspect-ratio:1240/820;overflow:hidden;background:white}
 iframe{border:0;width:1240px;height:820px;transform-origin:0 0}
 .controls{padding:14px 0;font-size:14px;color:#446258}.controls a{white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .tile{display:block;background:white;border-radius:14px;border:1px solid #dbe1da;overflow:hidden;transition:transform .2s}
 .tile:hover{transform:translateY(-3px)}
 .tile img{width:100%;aspect-ratio:1.47;display:block;object-fit:cover;object-position:center 34%}
@@ -59,7 +59,7 @@ footer{border-top:1px solid #d9d9d3;font-size:13px;color:#5a6962;flex-wrap:wrap}
 @media(max-width:1000px){
 .hero{grid-template-columns:1fr 1fr;gap:18px}.hero h1{font-size:4.5vw}
 .lab{grid-template-columns:minmax(0,1fr);gap:15px}#tabs{display:grid;grid-template-columns:repeat(4,1fr)}#tabs button{gap:7px}#tabs small{display:none}
-.tiles{grid-template-columns:1fr 1fr}nav .row{gap:16px}
+.tiles{grid-template-columns:1fr 1fr}.tiles .tile:first-child{grid-column:1/-1}.tiles .tile:first-child img{aspect-ratio:2}nav .row{gap:16px}
 }
 @media(max-width:760px){
 .hero,.install{grid-template-columns:minmax(0,1fr);gap:30px}.hero{padding:42px 0}.hero h1{font-size:clamp(34px,8.6vw,50px)}
@@ -75,18 +75,19 @@ footer{border-top:1px solid #d9d9d3;font-size:13px;color:#5a6962;flex-wrap:wrap}
 </head>
 <body>
 <div class="wrap">
-<nav><div class="logo"><i>&lt;/&gt;</i> HiFi HTML <small>v3.0</small></div><div class="row"><a href="#styles">风格实验室</a><a href="#examples">案例库</a><a href="#install">安装方法</a><a href="https://github.com/xinfengwang/hifi-html">GitHub ↗</a></div></nav>
+<nav><div class="logo"><i>&lt;/&gt;</i> HiFi HTML <small>v3.1</small></div><div class="row"><a href="#styles">风格实验室</a><a href="#examples">案例库</a><a href="#install">安装方法</a><a href="https://github.com/xinfengwang/hifi-html">GitHub ↗</a></div></nav>
 <main>
 <div class="hero"><div><div class="kicker">AGENT SKILL　 /　CODEX + CLAUDE CODE</div>
-<h1>从一句需求，<br>到<span>能操作的网页。</span></h1>
-<p>把想法、截图或产品文档交给编程助手。生成的原型装进一个 HTML 文件，发给同事，断网也能试。</p>
-<div class="actions"><a class="btn primary" href="examples/roam.html">体验山行预订 ↗</a><a class="btn" download href="dist/hifi-html.zip">下载标准版 ↓</a></div><small>8 种设计风格　 /　10 类业务场景　 /　5 个交互示例</small></div>
+<h1>一句话生成<br><span>高保真 HTML。</span></h1>
+<p>不用懂前端框架。告诉助手你想做什么，就能拿到一个可以点击、填写和离线演示的网页。试完直接说哪里要改，定稿后再交给开发。</p>
+<div class="actions"><a class="btn primary" href="examples/roam.html">试用预订页 ↗</a><a class="btn" href="#install">安装并试用 ↓</a></div><small>8 种设计风格　 /　10 类业务场景　 /　6 个交互示例</small></div>
 <div class="frame"><div class="browser"><i></i><i></i><i></i><span>ROAM　/　山行 · 预订流程</span><a href="examples/roam.html">打开 ↗</a></div>
 <a href="examples/roam.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="examples/roam.png"><img alt="切换界面风格，选择路线和人数，查看模拟订单" src="examples/walkthrough.gif"></picture></a></div></div>
 <section id="styles"><div class="heading"><div><div class="kicker">01　/　STYLE LAB</div><h2>同一条路线，八种设计</h2></div><p>切换风格，比较布局、留白和信息密度。右侧预览可以直接操作，手机上建议打开完整页面。</p></div>
 <div class="lab"><div id="tabs" role="group" aria-label="预览风格"></div><div><div class="frame" id="preview"><iframe id="stage" title="山行交互预览" src="examples/roam.html"></iframe></div><div class="controls"><span id="caption" aria-live="polite"></span><a id="open" href="examples/roam.html">打开完整页面 ↗</a></div></div></div></section>
-<section id="examples"><div class="heading"><div><div class="kicker">02　/　MORE DEMOS</div><h2>再试四个真实操作</h2></div><p>每个示例都能单独保存。地图和业务数据均为模拟数据。</p></div>
+<section id="examples"><div class="heading"><div><div class="kicker">02　/　MORE DEMOS</div><h2>更多交互示例</h2></div><p>每个示例都能单独保存。地图和业务数据均为模拟数据。</p></div>
 <div class="tiles">
+<a class="tile" href="examples/proof.html"><img src="examples/proof.png" alt="纸间杂志校样工作区"><div><b>纸间校样 ↗</b><small>点选高亮原文，处理意见，导出校样记录。</small></div></a>
 <a class="tile" href="index.html"><img src="examples/gis.png" alt="GIS 工作台"><div><b>地理信息中台 ↗</b><small>搜索博物馆，调整半径，查看周边点位。</small></div></a>
 <a class="tile" href="examples/console.html"><img src="examples/console.png" alt="空间服务监控"><div><b>空间服务监控 ↗</b><small>筛选高延迟节点，导出对应的明细。</small></div></a>
 <a class="tile" href="examples/studio.html"><img src="examples/studio.png" alt="设计项目空间"><div><b>设计项目空间 ↗</b><small>创建项目，添加任务，勾选并审核。</small></div></a>
@@ -97,9 +98,11 @@ footer{border-top:1px solid #d9d9d3;font-size:13px;color:#5a6962;flex-wrap:wrap}
 <p>Codex　<code>~/.agents/skills/</code></p><p>Claude Code　<code>~/.claude/skills/</code></p>
 <div class="actions"><a class="btn primary" download href="dist/hifi-html.zip">标准版 ↓</a><a class="btn" download href="dist/hifi-html-lite.zip">轻量版 ↓</a></div>
 <p>两版都含八套主题。标准版另含 TinyVue、ECharts、Leaflet 和 Lucide。任选其一。</p></article>
-<article><div class="kicker">04　/　TRY IT</div><h2>复制这条需求</h2><p id="prompt">$hifi-html 用模块展陈风格做一个周末旅行预订网站。能按类型筛选路线、收藏、选日期和人数、提交模拟订单，取消后恢复余位。用一个离线 HTML 串起整个流程，验收手机和桌面交互。</p>
+<article><div class="kicker">04　/　TRY IT</div><h2>用一句话开始</h2><p id="prompt">$hifi-html 做一个周末旅行预订页，能选日期和人数、看总价，订完还能取消。</p>
 <div class="actions"><button id="copy">复制需求</button><span id="status" role="status"></span></div>
-<p>Claude Code 中将开头的调用词改成 <code>/hifi-html</code>。</p></article></div></section>
+<p>Claude Code 中将开头的调用词改成 <code>/hifi-html</code>。</p>
+<p><b>继续改设计</b>　“手机上把总价和预订按钮固定在底部，别挡住最后一条路线。”</p>
+<p><b>交给开发</b>　“按这版 HTML 列出组件、数据字段和验收步骤，标明需要后端提供的数据。”</p></article></div></section>
 </main><footer><span>HiFi HTML　·　独立社区作品</span><a href="https://github.com/xinfengwang/hifi-html/blob/main/README.en.md">English README ↗</a></footer>
 </div>
 <script>

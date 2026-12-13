@@ -7,3 +7,4 @@ examples/studio.html -text linguist-generated
 index.html -text linguist-generated
 *.gif binary
 examples/roam.html -text linguist-generated
+examples/proof.html -text linguist-generated

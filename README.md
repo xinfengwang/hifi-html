@@ -1,23 +1,40 @@
-# HiFi HTML 3.0
+# HiFi HTML 3.1
 
 简体中文 · [English](README.en.md)　｜　[在线体验](https://xinfengwang.github.io/hifi-html/start.html) · [试用八种风格](https://xinfengwang.github.io/hifi-html/start.html#styles) · [下载标准版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html.zip) · [下载轻量版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-lite.zip)
 
-把一句需求、一张截图或一份 PRD 发给 Codex 或 Claude Code，生成**可交互的单文件 HTML 原型**。同事把文件拖进浏览器就能评审，断网也能操作。
+**不用懂前端框架，用一句话生成可以操作的高保真 HTML。**
+
+给 Codex 或 Claude Code [安装技能](#安装) 后，说清楚你想让用户做什么就能开始。也可以附上截图、产品文档或现有项目。默认交付一个 HTML 文件，双击就能试，断网也能演示。
+
+```text
+$hifi-html 做一个周末旅行预订页，能选日期和人数、看总价，订完还能取消。
+```
 
 [![山行实录，切换主题、选路线、改成两人并提交模拟预订](examples/walkthrough.gif)](https://xinfengwang.github.io/hifi-html/examples/roam.html)
 
 **[亲手试一次山行预订](https://xinfengwang.github.io/hifi-html/examples/roam.html)**　选“山野”，打开第一条路线，人数调到 2，核对总价 ¥1,360。用虚构昵称预订，刷新后取消，返回原日期查看余量恢复。发现、收藏、路线详情、填写预订、回执和订单这六个视图都在同一个 HTML 里。
 
-## 安装后发给助手
+## 在同一份原型上继续改
 
-```text
-$hifi-html 做一个周末旅行预订应用，中文界面，Bento 布局。
-支持按路线筛选、收藏、选择日期和人数，显示对应余位和总价。
-下单后可返回订单，取消只退回一次余位。使用模拟数据。
-交付一个离线 HTML，在桌面和手机上验证下单、刷新和取消。
-```
+试完第一版，带上刚生成的 HTML，在同一个会话里继续描述改动。下面三句话可以按需要分别使用。
 
-## 3.0 新功能
+| 想做什么 | 可以直接说 |
+| --- | --- |
+| 改设计 | 手机上把总价和预订按钮固定在底部，别挡住最后一条路线，其他布局保持不变。 |
+| 补交互 | 选到满员日期时显示余位为零，给出下一个可订日期，保留我刚选的人数。 |
+| 交给开发 | 按这份 HTML 列出页面、组件、字段和验收步骤，标明哪些数据需要后端提供。 |
+
+有现成工程时，可以再说“把预订页接进当前项目，复用现有组件，保留 HTML 供对照”。原型里的模拟订单适合评审流程，正式上线还要接入实际库存、权限和订单服务。
+
+## 3.1 新增纸间校样
+
+[打开杂志审校工作台](https://xinfengwang.github.io/hifi-html/examples/proof.html)，点正文里的“冷杉”定位意见。标为已解决后，切到“全部”可以重新打开。稿件、插画和意见均为示例内容。
+
+[![纸间审校工作区，左侧选页，中间校样，右侧处理意见](examples/proof.png)](https://xinfengwang.github.io/hifi-html/examples/proof.html)
+
+新版优先按任务布局。旅客预订时先看日期、人数和价格，运营人员审核退款时先看待处理记录和审核动作。可选的浏览器检查会在 `visualNotes` 中提示装饰重复、文案空泛和小字号长文等问题，供设计复核。
+
+## 主要能力
 
 | 能力 | 使用方式 |
 | --- | --- |
@@ -41,9 +58,9 @@ npx skills add xinfengwang/hifi-html --skill hifi-html
 
 | 版本 | 下载大小 | 适合的需求 |
 | --- | ---: | --- |
-| [标准版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html.zip) | 约 1.24 MiB | 带 49 个 TinyVue 组件，以及 ECharts、Leaflet、Lucide。适合管理台、地图和数据分析 |
-| [轻量版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-lite.zip) | 约 70 KiB | 原生 HTML、CSS 和 JS，保留主题、场景、多页面示例与检查脚本，省去第三方库。适合轻量演示 |
-| [完整体验包](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-kit.zip) | 约 5.6 MiB | 含两个安装包、五个示例和维护工具。解压后双击 `start.html` |
+| [标准版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html.zip) | 约 1.26 MiB | 带 49 个 TinyVue 组件，以及 ECharts、Leaflet、Lucide。适合管理台、地图和数据分析 |
+| [轻量版](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-lite.zip) | 约 87 KiB | 原生 HTML、CSS 和 JS，保留主题、场景、多页面示例与检查脚本，省去第三方库。适合轻量演示 |
+| [完整体验包](https://github.com/xinfengwang/hifi-html/releases/latest/download/hifi-html-kit.zip) | 约 6.3 MiB | 含两个安装包、六个示例和维护工具。解压后双击 `start.html` |
 
 标准版和轻量版同名，选一个即可。解压后将整个 `hifi-html` 文件夹放到下表中的一个位置。已有同名技能时先备份旧版。
 
@@ -63,10 +80,11 @@ node install.mjs claude
 
 手动复制和打开示例不需要 Node.js。使用场景规划器、随附打包器或本地安装脚本需要 Node.js 18+，无需在项目中执行 `npm install`。调用模型可能需要联网。
 
-## 五个示例
+## 六个在线示例
 
 | 在线示例 | 试一试 | 技术选型 |
 | --- | --- | --- |
+| [纸间校样](https://xinfengwang.github.io/hifi-html/examples/proof.html) | 切换稿件、定位原文、导出审校意见 | 原生 JS、Canvas 插画、本地存储 |
 | [山行 Roam](https://xinfengwang.github.io/hifi-html/examples/roam.html) | 改日期、选人数、预订、刷新、取消 | 多页面路由、主题切换、本地存储 |
 | [云图 GIS](https://xinfengwang.github.io/hifi-html/) | 搜索“博物馆”，调整周边分析半径，导出 GeoJSON | 原生 SVG、模拟地理数据 |
 | [空间服务监控](https://xinfengwang.github.io/hifi-html/examples/console.html) | 筛选“高延迟”，观察地图、趋势图和列表，再导出 CSV | Vue 3、TinyVue、ECharts、Leaflet、Lucide |
@@ -138,6 +156,7 @@ node skills/hifi-html/scripts/pack.mjs skills/hifi-html/assets/console examples/
 node skills/hifi-html/scripts/pack.mjs skills/hifi-html/assets/studio examples/studio.html --force
 node skills/hifi-html/scripts/pack.mjs --check index.html
 node skills/hifi-html/scripts/pack.mjs skills/hifi-html/assets/roam examples/roam.html --force
+node skills/hifi-html/scripts/pack.mjs skills/hifi-html/assets/proof examples/proof.html --force
 python tools/release.py
 ```
 
@@ -149,6 +168,7 @@ node tools/check-gis.cjs
 node tools/check-libs.cjs
 node tools/check-v3.cjs
 node tools/check-site.cjs
+node tools/check-design.cjs
 node tools/measure.cjs
 ```
 
